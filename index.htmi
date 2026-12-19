@@ -58,7 +58,7 @@
     <div class="day" id="day"></div>
     <div class="date" id="date"></div>
     <div class="clock" id="clock"></div>
-    <img src="./product.jpg" alt="صورة المنتج">
+    <img src="./IMG_3699.jpeg" alt="صورة المنتج">
     <div class="note" id="net"></div>
   </div>
 
@@ -83,3 +83,4 @@
   </script>
 </body>
 </html>
+
