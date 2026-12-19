@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="النتيجة">
+  <title>النتيجة</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #0d3b2e;
+      color: #fff;
+      text-align: center;
+    }
+    .box {
+      max-width: 390px;
+      margin: 18px auto;
+      background: #124d3c;
+      border: 2px solid #d4af37;
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .day {
+      font-size: 24px;
+      color: #f5d76e;
+      margin-bottom: 6px;
+    }
+    .date {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    .clock {
+      font-size: 38px;
+      font-weight: bold;
+      direction: ltr;
+      margin: 10px 0 18px;
+    }
+    img {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 12px;
+      border: 2px solid #d4af37;
+      display: block;
+      margin: 0 auto;
+    }
+    .note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #d7e6e0;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="day" id="day"></div>
+    <div class="date" id="date"></div>
+    <div class="clock" id="clock"></div>
+    <img src="./product.jpg" alt="صورة المنتج">
+    <div class="note" id="net"></div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('day').textContent =
+        now.toLocaleDateString('ar-SA', { weekday: 'long' });
+      document.getElementById('date').textContent =
+        now.toLocaleDateString('ar-SA', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('clock').textContent =
+        now.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById('net').textContent = navigator.onLine
+        ? 'متصل بالنت — الوقت مضبوط تلقائياً'
+        : 'بدون نت — يعمل من ساعة الجوال';
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    window.addEventListener('online', updateClock);
+    window.addEventListener('offline', updateClock);
+  </script>
+</body>
+</html>
