@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="Acticarb">
   <meta name="application-name" content="Acticarb">
   <meta name="theme-color" content="#0d3b2e">
+  <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./IMG_3699.jpeg">
   <link rel="icon" type="image/jpeg" href="./IMG_3699.jpeg">
   <title>Acticarb</title>
@@ -69,6 +70,29 @@
       font-size: 13px;
       color: #d7e6e0;
     }
+    .install-bar {
+      display: none;
+      max-width: 390px;
+      margin: 12px auto 0;
+      background: #d4af37;
+      color: #0d3b2e;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 1.6;
+    }
+    .install-btn {
+      display: none;
+      margin-top: 8px;
+      background: #0d3b2e;
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 15px;
+      font-weight: bold;
+    }
   </style>
 </head>
 <body>
@@ -82,28 +106,15 @@
     <div class="note" id="net"></div>
   </div>
 
+  <div class="install-bar" id="installBar">
+    <div id="installText"></div>
+    <button class="install-btn" id="installBtn">تثبيت Acticarb على الشاشة</button>
+  </div>
+
   <script>
-    const manifest = {
-      name: 'Acticarb',
-      short_name: 'Acticarb',
-      start_url: location.href,
-      display: 'standalone',
-      background_color: '#0d3b2e',
-      theme_color: '#0d3b2e',
-      icons: [
-        {
-          src: new URL('./IMG_3699.jpeg', location.href).href,
-          sizes: '512x512',
-          type: 'image/jpeg'
-        }
-      ]
-    };
-    const manifestLink = document.createElement('link');
-    manifestLink.rel = 'manifest';
-    manifestLink.href = URL.createObjectURL(
-      new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' })
-    );
-    document.head.appendChild(manifestLink);
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
 
     function updateClock() {
       const now = new Date();
@@ -124,6 +135,37 @@
     setInterval(updateClock, 1000);
     window.addEventListener('online', updateClock);
     window.addEventListener('offline', updateClock);
+
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+    const installBar = document.getElementById('installBar');
+    const installText = document.getElementById('installText');
+    const installBtn = document.getElementById('installBtn');
+    let deferredPrompt = null;
+
+    if (!isStandalone) {
+      installBar.style.display = 'block';
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (isIOS) {
+        installText.textContent = 'لتثبيت Acticarb: افتحه في Safari ثم اضغط زر المشاركة ⬆️ واختر «إضافة إلى الصفحة الرئيسية».';
+      } else {
+        installText.textContent = 'لتثبيت Acticarb: اضغط زر التثبيت بالأسفل أو افتح القائمة ⋮ واختر «إضافة إلى الشاشة الرئيسية».';
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBar.style.display = 'block';
+      installBtn.style.display = 'inline-block';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBar.style.display = 'none';
+    });
   </script>
 </body>
 </html>
