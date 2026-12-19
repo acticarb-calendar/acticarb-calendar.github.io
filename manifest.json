@@ -1,6 +1,6 @@
 {
-  "name": "Acticarb",
-  "short_name": "Acticarb",
+  "name": "Acticarb calendar",
+  "short_name": "Acticarb calendar",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0d3b2e",
