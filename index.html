@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Acticarb">
-  <meta name="application-name" content="Acticarb">
+  <meta name="apple-mobile-web-app-title" content="Acticarb calendar">
+  <meta name="application-name" content="Acticarb calendar">
   <meta name="theme-color" content="#0d3b2e">
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./IMG_3699.jpeg">
   <link rel="icon" type="image/jpeg" href="./IMG_3699.jpeg">
-  <title>Acticarb</title>
+  <title>Acticarb calendar</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
@@ -32,7 +32,7 @@
     .brand {
       font-size: 20px;
       font-weight: bold;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
       color: #d4af37;
       margin-bottom: 8px;
       direction: ltr;
@@ -97,18 +97,18 @@
 </head>
 <body>
   <div class="box">
-    <div class="brand">Acticarb</div>
+    <div class="brand">Acticarb calendar</div>
     <div class="day" id="day"></div>
     <div class="date" id="gregorian"></div>
     <div class="hijri" id="hijri"></div>
     <div class="clock" id="clock"></div>
-    <img src="./IMG_3699.jpeg" alt="Acticarb">
+    <img src="./IMG_3699.jpeg" alt="Acticarb calendar">
     <div class="note" id="net"></div>
   </div>
 
   <div class="install-bar" id="installBar">
     <div id="installText"></div>
-    <button class="install-btn" id="installBtn">تثبيت Acticarb على الشاشة</button>
+    <button class="install-btn" id="installBtn">تثبيت Acticarb calendar على الشاشة</button>
   </div>
 
   <script>
@@ -146,9 +146,9 @@
       installBar.style.display = 'block';
       const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
       if (isIOS) {
-        installText.textContent = 'لتثبيت Acticarb: افتحه في Safari ثم اضغط زر المشاركة ⬆️ واختر «إضافة إلى الصفحة الرئيسية».';
+        installText.textContent = 'لتثبيت Acticarb calendar: افتحه في Safari ثم اضغط زر المشاركة ⬆️ واختر «إضافة إلى الصفحة الرئيسية».';
       } else {
-        installText.textContent = 'لتثبيت Acticarb: اضغط زر التثبيت بالأسفل أو افتح القائمة ⋮ واختر «إضافة إلى الشاشة الرئيسية».';
+        installText.textContent = 'لتثبيت Acticarb calendar: اضغط زر التثبيت بالأسفل أو افتح القائمة ⋮ واختر «إضافة إلى الشاشة الرئيسية».';
       }
     }
 
@@ -169,5 +169,6 @@
   </script>
 </body>
 </html>
+
 
 
