@@ -4,8 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="النتيجة">
-  <title>النتيجة</title>
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Acticarb">
+  <meta name="application-name" content="Acticarb">
+  <meta name="theme-color" content="#0d3b2e">
+  <link rel="apple-touch-icon" href="./IMG_3699.jpeg">
+  <link rel="icon" type="image/jpeg" href="./IMG_3699.jpeg">
+  <title>Acticarb</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
@@ -23,13 +28,26 @@
       border-radius: 18px;
       padding: 20px;
     }
+    .brand {
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #d4af37;
+      margin-bottom: 8px;
+      direction: ltr;
+    }
     .day {
       font-size: 24px;
       color: #f5d76e;
       margin-bottom: 6px;
     }
     .date {
-      font-size: 22px;
+      font-size: 21px;
+      margin-bottom: 6px;
+    }
+    .hijri {
+      font-size: 18px;
+      color: #e6f2ed;
       margin-bottom: 10px;
     }
     .clock {
@@ -55,20 +73,46 @@
 </head>
 <body>
   <div class="box">
+    <div class="brand">Acticarb</div>
     <div class="day" id="day"></div>
-    <div class="date" id="date"></div>
+    <div class="date" id="gregorian"></div>
+    <div class="hijri" id="hijri"></div>
     <div class="clock" id="clock"></div>
-    <img src="./IMG_3699.jpeg" alt="صورة المنتج">
+    <img src="./IMG_3699.jpeg" alt="Acticarb">
     <div class="note" id="net"></div>
   </div>
 
   <script>
+    const manifest = {
+      name: 'Acticarb',
+      short_name: 'Acticarb',
+      start_url: location.href,
+      display: 'standalone',
+      background_color: '#0d3b2e',
+      theme_color: '#0d3b2e',
+      icons: [
+        {
+          src: new URL('./IMG_3699.jpeg', location.href).href,
+          sizes: '512x512',
+          type: 'image/jpeg'
+        }
+      ]
+    };
+    const manifestLink = document.createElement('link');
+    manifestLink.rel = 'manifest';
+    manifestLink.href = URL.createObjectURL(
+      new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' })
+    );
+    document.head.appendChild(manifestLink);
+
     function updateClock() {
       const now = new Date();
       document.getElementById('day').textContent =
-        now.toLocaleDateString('ar-SA', { weekday: 'long' });
-      document.getElementById('date').textContent =
-        now.toLocaleDateString('ar-SA', { day: 'numeric', month: 'long', year: 'numeric' });
+        now.toLocaleDateString('ar-SA-u-ca-gregory', { weekday: 'long' });
+      document.getElementById('gregorian').textContent =
+        now.toLocaleDateString('ar-SA-u-ca-gregory', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('hijri').textContent =
+        now.toLocaleDateString('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' });
       document.getElementById('clock').textContent =
         now.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       document.getElementById('net').textContent = navigator.onLine
@@ -83,4 +127,5 @@
   </script>
 </body>
 </html>
+
 
