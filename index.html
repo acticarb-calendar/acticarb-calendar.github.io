@@ -5,297 +5,460 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Acticarb calendar">
-  <meta name="application-name" content="Acticarb calendar">
-  <meta name="theme-color" content="#0d3b2e">
+  <meta name="apple-mobile-web-app-title" content="Acticarb Calendar">
+  <meta name="application-name" content="Acticarb Calendar">
+  <meta name="theme-color" content="#0e0f12">
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./IMG_3699.jpeg">
   <link rel="icon" type="image/jpeg" href="./IMG_3699.jpeg">
-  <title>Acticarb calendar</title>
+  <title>Acticarb Calendar</title>
   <style>
+    :root {
+      --bg: #0e0f12;
+      --card: #17191f;
+      --card-2: #1f222a;
+      --border: #2c313d;
+      --gold: #e6c15a;
+      --text: #f3f4f6;
+      --muted: #a6adbb;
+    }
     * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       margin: 0;
-      padding: 16px;
-      background: #0d3b2e;
-      color: #fff;
-      text-align: center;
-      line-height: 1.55;
+      padding: 14px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-    .box {
-      max-width: 440px;
-      margin: 12px auto;
-      background: #124d3c;
-      border: 2px solid #d4af37;
-      border-radius: 18px;
-      padding: 18px;
+    .app {
+      max-width: 760px;
+      margin: 0 auto 30px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
     }
     .brand {
-      font-size: 21px;
-      font-weight: bold;
-      letter-spacing: 0.5px;
-      color: #d4af37;
-      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--gold);
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--gold);
       direction: ltr;
-    }
-    .day {
-      font-size: 22px;
-      color: #f5d76e;
-      margin-bottom: 4px;
-    }
-    .date {
-      font-size: 19px;
-      margin-bottom: 4px;
-    }
-    .hijri {
-      font-size: 17px;
-      color: #e6f2ed;
-      margin-bottom: 8px;
     }
     .clock {
-      font-size: 34px;
-      font-weight: bold;
+      font-size: 16px;
+      font-weight: 700;
       direction: ltr;
-      margin: 8px 0 14px;
     }
-    img {
-      width: 100%;
-      max-width: 240px;
-      border-radius: 12px;
-      border: 2px solid #d4af37;
-      display: block;
-      margin: 0 auto;
-    }
-    .note {
-      margin-top: 10px;
+    .btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
       font-size: 13px;
-      color: #d7e6e0;
-    }
-    .lang-switch {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      margin: 14px auto 10px;
-      max-width: 440px;
-    }
-    .lang-btn {
-      flex: 1;
-      padding: 10px 8px;
-      border-radius: 12px;
-      border: 1.5px solid #d4af37;
-      background: #124d3c;
-      color: #f5d76e;
-      font-size: 14px;
-      font-weight: bold;
+      font-weight: 600;
       cursor: pointer;
     }
-    .lang-btn.active {
-      background: #d4af37;
-      color: #0d3b2e;
+    .btn-gold {
+      background: var(--gold);
+      color: #0e0f12;
+      border-color: var(--gold);
+    }
+    .prayers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .prayer {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+      font-size: 13px;
+    }
+    .prayer span {
+      display: block;
+      color: var(--muted);
+      direction: ltr;
+      margin-top: 2px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tab.active {
+      background: var(--gold);
+      color: #0e0f12;
+      border-color: var(--gold);
+    }
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .panel.active { display: block; }
+    h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      color: var(--gold);
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .calc-screen {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: left;
+      direction: ltr;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+    .hero-img {
+      width: 100%;
+      max-width: 240px;
+      border-radius: 14px;
+      border: 1px solid var(--gold);
+      display: block;
+      margin: 0 auto 14px;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
     }
     .summary-card {
-      max-width: 440px;
-      margin: 0 auto 14px;
-      background: #faf3ee;
-      color: #2f2a29;
-      border: 2px solid #d4af37;
-      border-radius: 18px;
-      padding: 18px 16px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13.5px;
+      line-height: 1.65;
     }
-    .summary-card.ar {
-      direction: rtl;
-      text-align: right;
+    .summary-card h4 {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-size: 15px;
     }
-    .summary-card.en {
-      direction: ltr;
-      text-align: left;
-    }
-    .summary-title {
-      font-size: 22px;
-      font-weight: 800;
-      color: #d65a7a;
-      margin: 0 0 14px;
-      border-bottom: 1.5px solid #ead8d2;
-      padding-bottom: 8px;
-    }
-    .section {
-      margin-bottom: 14px;
-    }
-    .section:last-of-type {
-      margin-bottom: 6px;
-    }
-    .section h3 {
-      font-size: 16px;
-      color: #8f9e73;
-      margin: 0 0 6px;
-      font-weight: 700;
-    }
-    .section ul {
+    .summary-card ul {
       margin: 0;
-      padding-inline-start: 20px;
-      font-size: 14px;
+      padding-inline-start: 18px;
     }
-    .section li {
-      margin-bottom: 6px;
+    .summary-card li { margin-bottom: 5px; }
+    .subnote {
+      background: rgba(230, 193, 90, 0.08);
+      border-inline-start: 3px solid var(--gold);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin: 8px 0;
+      font-size: 12.5px;
+      color: #e5e7eb;
     }
-    .sub-italic {
-      font-style: italic;
-      font-size: 13px;
-      color: #463f3d;
-      margin: 6px 0;
+    .lang-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
-    .sub-detail {
-      font-size: 13px;
-      color: #3f3836;
-      margin: 0 0 10px;
-      background: #f2e7e0;
-      padding: 9px 11px;
-      border-radius: 10px;
-    }
+    .ltr { direction: ltr; text-align: left; }
+    .rtl { direction: rtl; text-align: right; }
     .disclaimer {
       margin-top: 12px;
-      padding-top: 8px;
-      border-top: 1px solid #e3d2ca;
-      font-size: 11px;
-      color: #6b5f5c;
-    }
-    .hidden {
-      display: none;
-    }
-    .install-bar {
-      display: none;
-      max-width: 440px;
-      margin: 12px auto 0;
-      background: #d4af37;
-      color: #0d3b2e;
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-weight: bold;
-      line-height: 1.6;
-    }
-    .install-btn {
-      display: none;
-      margin-top: 8px;
-      background: #0d3b2e;
-      color: #fff;
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 18px;
-      font-size: 15px;
-      font-weight: bold;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <div class="brand">Acticarb calendar</div>
-    <div class="day" id="day"></div>
-    <div class="date" id="gregorian"></div>
-    <div class="hijri" id="hijri"></div>
-    <div class="clock" id="clock"></div>
-    <img src="./IMG_3699.jpeg" alt="Acticarb calendar">
-    <div class="note" id="net"></div>
-  </div>
-
-  <div class="lang-switch">
-    <button class="lang-btn active" id="btnBoth" type="button">العربية + EN</button>
-    <button class="lang-btn" id="btnAr" type="button">العربية</button>
-    <button class="lang-btn" id="btnEn" type="button">English</button>
-  </div>
-
-  <div class="summary-card ar" id="cardAr">
-    <h2 class="summary-title">ACTICARB: الملخص الكامل</h2>
-
-    <div class="section">
-      <h3>آلية العمل (Mechanism)</h3>
-      <ul>
-        <li>الفحم النشط (267 مجم): امتزاز فيزيائي لجزيئات الغازات.</li>
-        <li>خلاصة اليانسون (50 مجم): إرخاء العضلات الملساء.</li>
-        <li>النتيجة: تقليل حجم الغازات + تحسين حركة وعبور الأمعاء.</li>
-      </ul>
+  <div class="app">
+    <div class="header">
+      <div class="brand">
+        <img src="./IMG_3699.jpeg" alt="ActiCarb">
+        <div>
+          <div class="brand-title">ActiCarb Calendar</div>
+          <div id="todayText" style="font-size:12px;color:var(--muted);"></div>
+        </div>
+      </div>
+      <div class="row" style="margin:0;">
+        <div class="clock" id="clock">--:--:--</div>
+        <button class="btn" id="langBtn" type="button">EN</button>
+      </div>
     </div>
 
-    <div class="section">
-      <h3>الاستخدامات (Uses)</h3>
-      <ul>
-        <li>اضطرابات الجهاز الهضمي بعد الجراحة.</li>
-      </ul>
-      <p class="sub-italic">الاضطرابات الوظيفية ومشكلات الحركة ومضاعفات الغازات بعد العمليات الجراحية</p>
-      <p class="sub-detail">تُخلّ الصدمة الجراحية بالحركة الطبيعية للجهاز الهضمي عبر عدة آليات: إذ يُثبّط التخدير حركة الأمعاء ويؤخّر إفراغ المعدة، ويسمح انخفاض الحركة الدودية بتراكم الغازات؛ مما يؤدي إلى التمدد والانتفاخ وعدم الراحة التي يساعد ACTICARB على تخفيفها.</p>
-      <ul>
-        <li>القولون العصبي المصحوب بالانتفاخ (IBS with bloating).</li>
-        <li>الانتفاخ الوظيفي وابتلاع الهواء (Functional bloating &amp; aerophagia).</li>
-        <li>متلازمتا الثنية الكبدية والطحالية (Hepatic &amp; splenic flexure syndromes).</li>
-        <li>أعراض الغازات المرتبطة بفرط نمو البكتيريا في الأمعاء الدقيقة (SIBO-related gas symptoms).</li>
-        <li>عدم تحمّل الطعام (اللاكتوز، الفركتوز).</li>
-        <li>الانتفاخ المرتبط بأطعمة الفودماب (FODMAP-related bloating).</li>
-        <li>الانتفاخ الهرموني (Hormonal bloating).</li>
-      </ul>
+    <div class="prayers">
+      <div class="prayer"><strong>الفجر</strong><span>--:--</span></div>
+      <div class="prayer"><strong>الشروق</strong><span>--:--</span></div>
+      <div class="prayer"><strong>الظهر</strong><span>--:--</span></div>
+      <div class="prayer"><strong>العصر</strong><span>--:--</span></div>
+      <div class="prayer"><strong>المغرب</strong><span>--:--</span></div>
+      <div class="prayer"><strong>العشاء</strong><span>--:--</span></div>
     </div>
 
-    <div class="section">
-      <h3>التركيب والجرعة (Composition &amp; Dosage)</h3>
-      <ul>
-        <li>لكل قرص: 267 مجم فحم نشط + 50 مجم خلاصة اليانسون.</li>
-        <li>الجرعة: قرصان قبل كل وجبة رئيسية.</li>
-        <li>التوقيت: قبل الأكل بـ 15–30 دقيقة.</li>
-        <li>طريقة الاستخدام: مع كوب كامل من الماء.</li>
-        <li>التداخل الدوائي: يُفصل عن الأدوية الأخرى بساعتين على الأقل (&ge;2 ساعة).</li>
-      </ul>
+    <div class="tabs">
+      <button class="btn tab" type="button" data-tab="calendar">📅 التقويم</button>
+      <button class="btn tab" type="button" data-tab="calc">🧮 الحاسبة</button>
+      <button class="btn tab" type="button" data-tab="reminders">⏰ التنبيهات</button>
+      <button class="btn tab" type="button" data-tab="baby">👶 الطفل</button>
+      <button class="btn tab" type="button" data-tab="health">🩺 الصحة</button>
+      <button class="btn tab" type="button" data-tab="dict">📖 القاموس</button>
+      <button class="btn tab" type="button" data-tab="home">🛒 المنزل</button>
+      <button class="btn tab active" type="button" data-tab="acticarb">🟡 ActiCarb</button>
     </div>
 
-    <div class="disclaimer">This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.</div>
-  </div>
+    <section class="panel" id="panel-calendar">
+      <h3>التقويم</h3>
+      <div class="row">
+        <button class="btn" id="prevDay" type="button">‹</button>
+        <button class="btn btn-gold" id="goToday" type="button">اليوم</button>
+        <button class="btn" id="nextDay" type="button">›</button>
+      </div>
+      <div class="item" id="calGreg"></div>
+      <div class="item" id="calHijri"></div>
+    </section>
 
-  <div class="summary-card en" id="cardEn">
-    <h2 class="summary-title">ACTICARB: Summary</h2>
+    <section class="panel" id="panel-calc">
+      <h3>الآلة الحاسبة</h3>
+      <div class="calc-screen" id="calcScreen">0</div>
+      <div class="calc-grid" id="calcGrid">
+        <button class="btn" type="button" data-k="C">C</button>
+        <button class="btn" type="button" data-k="B">⌫</button>
+        <button class="btn" type="button" data-k="%">%</button>
+        <button class="btn" type="button" data-k="/">÷</button>
+        <button class="btn" type="button" data-k="7">7</button>
+        <button class="btn" type="button" data-k="8">8</button>
+        <button class="btn" type="button" data-k="9">9</button>
+        <button class="btn" type="button" data-k="*">×</button>
+        <button class="btn" type="button" data-k="4">4</button>
+        <button class="btn" type="button" data-k="5">5</button>
+        <button class="btn" type="button" data-k="6">6</button>
+        <button class="btn" type="button" data-k="-">−</button>
+        <button class="btn" type="button" data-k="1">1</button>
+        <button class="btn" type="button" data-k="2">2</button>
+        <button class="btn" type="button" data-k="3">3</button>
+        <button class="btn" type="button" data-k="+">+</button>
+        <button class="btn" type="button" data-k="0">0</button>
+        <button class="btn" type="button" data-k=".">.</button>
+        <button class="btn btn-gold" type="button" style="grid-column:span 2;" data-k="=">=</button>
+      </div>
+    </section>
 
-    <div class="section">
-      <h3>Mechanism</h3>
-      <ul>
-        <li>Activated Charcoal (267 mg): Physical adsorption of gas molecules</li>
-        <li>Anise Extract (50 mg): Smooth muscle relaxation</li>
-        <li>Result: Reduced gas volume + improved transit</li>
-      </ul>
-    </div>
+    <section class="panel" id="panel-reminders">
+      <h3>التنبيهات (ذكرى / دواء / فحص / ماء / زيت)</h3>
+      <select id="remType">
+        <option>ذكرى / مناسبة عائلية</option>
+        <option>موعد دواء</option>
+        <option>فحص دوري</option>
+        <option>شرب الماء</option>
+        <option>تغيير زيت السيارة</option>
+      </select>
+      <input id="remText" type="text" placeholder="التفاصيل أو الموعد">
+      <button class="btn btn-gold" id="remSave" type="button">حفظ</button>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn" id="waterBtn" type="button">+1 💧 (<span id="waterCount">0</span>)</button>
+        <button class="btn" id="stepsBtn" type="button">+100 🚶 (<span id="stepsCount">0</span>)</button>
+      </div>
+      <div id="remList"></div>
+    </section>
 
-    <div class="section">
-      <h3>Uses</h3>
-      <ul>
-        <li>Post-surgical GI challenges</li>
-      </ul>
-      <p class="sub-italic">Functional disorders, motility issues, and gas complications after surgery</p>
-      <p class="sub-detail">Surgical trauma disrupts normal GI motility through multiple mechanisms: anesthesia suppresses intestinal movement and delays gastric emptying; reduced peristalsis allows gas accumulation; leading to distension, bloating, and discomfort that ACTICARB helps relieve.</p>
-      <ul>
-        <li>IBS with bloating</li>
-        <li>Functional bloating &amp; aerophagia</li>
-        <li>Hepatic &amp; splenic flexure syndromes</li>
-        <li>SIBO-related gas symptoms</li>
-        <li>Food intolerance (lactose, fructose)</li>
-        <li>FODMAP-related bloating</li>
-        <li>Hormonal bloating</li>
-      </ul>
-    </div>
+    <section class="panel" id="panel-baby">
+      <h3>الطفل: العمر والتطعيمات والنمو</h3>
+      <input id="babyDob" type="date">
+      <button class="btn btn-gold" id="babyCalc" type="button">حساب</button>
+      <div class="item" id="babyOut">أدخل تاريخ ميلاد الطفل لحساب عمره بالأشهر والأسابيع.</div>
+    </section>
 
-    <div class="section">
-      <h3>Composition &amp; Dosage</h3>
-      <ul>
-        <li>Per Tablet: 267 mg Activated Charcoal + 50 mg Anise Extract</li>
-        <li>Dosage: 2 tablets before each main meal</li>
-        <li>Timing: 15-30 minutes before eating</li>
-        <li>With: Full glass of water</li>
-        <li>Separate other medications by &ge;2 hours</li>
-      </ul>
-    </div>
+    <section class="panel" id="panel-health">
+      <h3>الحمل والدورة و BMI / BMR / TDEE</h3>
+      <input id="lmpDate" type="date">
+      <input id="cycleLen" type="number" value="28">
+      <button class="btn btn-gold" id="cycleCalc" type="button">حساب</button>
+      <div class="item" id="cycleOut">أدخل أول يوم لآخر دورة شهرية لحساب موعد الولادة وأسبوع الحمل وموعد الدورة القادمة.</div>
+      <div style="margin-top:12px;">
+        <select id="gender">
+          <option value="m">ذكر / Male</option>
+          <option value="f">أنثى / Female</option>
+        </select>
+        <input id="weight" type="number" placeholder="الوزن (كجم)">
+        <input id="height" type="number" placeholder="الطول (سم)">
+        <input id="age" type="number" placeholder="العمر">
+        <select id="activity">
+          <option value="1.2">خامل (1.2)</option>
+          <option value="1.375">خفيف (1.375)</option>
+          <option value="1.55">متوسط (1.55)</option>
+          <option value="1.725">نشيط (1.725)</option>
+        </select>
+        <button class="btn btn-gold" id="bmiCalc" type="button">حساب BMI / BMR / TDEE</button>
+        <div class="item" id="bmiOut">BMI / BMR / TDEE</div>
+      </div>
+    </section>
 
-    <div class="disclaimer">This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.</div>
-  </div>
+    <section class="panel" id="panel-dict">
+      <h3>الاختصارات والقاموس الطبي (AR / EN)</h3>
+      <input id="dictSearch" type="text" placeholder="ابحث: GI, IBS, SIBO, FODMAP">
+      <div id="dictList"></div>
+    </section>
 
-  <div class="install-bar" id="installBar">
-    <div id="installText"></div>
-    <button class="install-btn" id="installBtn">تثبيت Acticarb calendar على الشاشة</button>
+    <section class="panel" id="panel-home">
+      <h3>قائمة مشتريات المنزل والمناسبات العائلية</h3>
+      <div class="row">
+        <input id="homeInput" type="text" placeholder="أضف عنصراً أو مناسبة" style="flex:1;margin:0;">
+        <button class="btn btn-gold" id="homeAdd" type="button">+</button>
+      </div>
+      <div id="homeList"></div>
+    </section>
+
+    <section class="panel active" id="panel-acticarb">
+      <h3>ActiCarb — Always Within Reach</h3>
+      <img class="hero-img" src="./IMG_3699.jpeg" alt="ActiCarb">
+      <p><strong>العربية:</strong> أقراص تحتوي على الفحم النشط ومستخلص الينسون بطعم النعناع الطبيعي — مكمل غذائي (60 قرصاً).</p>
+      <p class="ltr"><strong>English:</strong> Contains Activated Charcoal &amp; Aniseed Extract with Natural Mint Flavor — Food Supplement (60 Tablets).</p>
+
+      <div class="lang-box rtl" id="summary-ar">
+        <h3>ملخص أكتيكارب (ACTICARB: Summary)</h3>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <h4>آلية العمل</h4>
+            <ul>
+              <li><strong>الفحم النشط (267 ملجم):</strong> امتزاز فيزيائي لجزيئات الغازات.</li>
+              <li><strong>مستخلص الينسون (50 ملجم):</strong> إرخاء العضلات الملساء.</li>
+              <li><strong>النتيجة:</strong> تقليل حجم الغازات + تحسين حركة وعبور الأمعاء.</li>
+            </ul>
+          </div>
+          <div class="summary-card">
+            <h4>الاستخدامات</h4>
+            <ul>
+              <li><strong>اضطرابات الجهاز الهضمي بعد الجراحة</strong></li>
+            </ul>
+            <div class="subnote">
+              <strong>الاضطرابات الوظيفية ومشكلات الحركة ومضاعفات الغازات بعد الجراحة:</strong><br>
+              تؤثر الصدمة الجراحية على الحركة الطبيعية للجهاز الهضمي عبر عدة آليات؛ إذ يثبط التخدير حركة الأمعاء ويؤخر إفراغ المعدة، ويسمح ضعف الحركة الدودية بتراكم الغازات، كما يضعف خلل العضلات الملساء عبور المحتوى المعوي — مما يؤدي إلى التمدد والانتفاخ والانزعاج الذي يساعد أكتيكارب على تخفيفه.
+            </div>
+            <ul>
+              <li>متلازمة القولون العصبي المصحوبة بانتفاخ (IBS with bloating)</li>
+              <li>الانتفاخ الوظيفي وابتلاع الهواء (Functional bloating &amp; aerophagia)</li>
+              <li>متلازمتا الانثناء الكبدي والطحالي للقولون (Hepatic &amp; splenic flexure syndromes)</li>
+              <li>أعراض الغازات المرتبطة بفرط النمو البكتيري في الأمعاء الدقيقة (SIBO)</li>
+              <li>عدم تحمل الطعام (اللاكتوز، الفركتوز)</li>
+              <li>الانتفاخ المرتبط بأطعمة الفودماب (FODMAP)</li>
+              <li>الانتفاخ الهرموني</li>
+            </ul>
+          </div>
+          <div class="summary-card">
+            <h4>التركيب والجرعة</h4>
+            <ul>
+              <li><strong>لكل قرص:</strong> 267 ملجم فحم نشط + 50 ملجم مستخلص الينسون.</li>
+              <li><strong>الجرعة:</strong> قرصان قبل كل وجبة رئيسية.</li>
+              <li><strong>التوقيت:</strong> قبل الأكل بـ 15 إلى 30 دقيقة.</li>
+              <li><strong>طريقة التناول:</strong> مع كوب كامل من الماء.</li>
+              <li><strong>التداخل الدوائي:</strong> يُفصل عن الأدوية الأخرى بمدة لا تقل عن ساعتين (≥2 ساعة).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="lang-box ltr" id="summary-en">
+        <h3>ACTICARB: Summary</h3>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <h4>Mechanism</h4>
+            <ul>
+              <li><strong>Activated Charcoal (267 mg):</strong> Physical adsorption of gas molecules</li>
+              <li><strong>Anise Extract (50 mg):</strong> Smooth muscle relaxation</li>
+              <li><strong>Result:</strong> Reduced gas volume + improved transit</li>
+            </ul>
+          </div>
+          <div class="summary-card">
+            <h4>Uses</h4>
+            <ul>
+              <li><strong>Post-surgical GI challenges</strong></li>
+            </ul>
+            <div class="subnote">
+              <em>Functional disorders, motility issues, and gas complications after surgery</em><br>
+              Surgical trauma disrupts normal GI motility through multiple mechanisms: anesthesia suppresses intestinal movement and delays gastric emptying; reduced peristalsis allows gas accumulation; smooth muscle dysfunction impairs transit — leading to distension, bloating, and discomfort that ACTICARB helps relieve.
+            </div>
+            <ul>
+              <li>IBS with bloating</li>
+              <li>Functional bloating &amp; aerophagia</li>
+              <li>Hepatic &amp; splenic flexure syndromes</li>
+              <li>SIBO-related gas symptoms</li>
+              <li>Food intolerance (lactose, fructose)</li>
+              <li>FODMAP-related bloating</li>
+              <li>Hormonal bloating</li>
+            </ul>
+          </div>
+          <div class="summary-card">
+            <h4>Composition &amp; Dosage</h4>
+            <ul>
+              <li><strong>Per Tablet:</strong> 267 mg Activated Charcoal + 50 mg Anise Extract</li>
+              <li><strong>Dosage:</strong> 2 tablets before each main meal</li>
+              <li><strong>Timing:</strong> 15-30 minutes before eating</li>
+              <li><strong>With:</strong> Full glass of water</li>
+              <li><strong>Separate other medications by ≥2 hours</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="disclaimer">
+        هذه المعلومات لأغراض تثقيفية فقط. للحصول على استشارة طبية أو تشخيص، يُرجى مراجعة مختص.<br>
+        This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
+      </p>
+    </section>
   </div>
 
   <script>
@@ -303,74 +466,180 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
+    let selectedDate = new Date();
     function updateClock() {
       const now = new Date();
-      document.getElementById('day').textContent =
-        now.toLocaleDateString('ar-SA-u-ca-gregory', { weekday: 'long' });
-      document.getElementById('gregorian').textContent =
-        now.toLocaleDateString('ar-SA-u-ca-gregory', { day: 'numeric', month: 'long', year: 'numeric' });
-      document.getElementById('hijri').textContent =
-        now.toLocaleDateString('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' });
-      document.getElementById('clock').textContent =
-        now.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      document.getElementById('net').textContent = navigator.onLine
-        ? 'متصل بالنت — الوقت مضبوط تلقائياً'
-        : 'بدون نت — يعمل من ساعة الجوال';
+      document.getElementById('clock').textContent = now.toLocaleTimeString('en-GB', { hour12: false });
+      document.getElementById('todayText').textContent =
+        now.toLocaleDateString('ar-SA-u-ca-gregory', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     }
-
+    function renderCal() {
+      document.getElementById('calGreg').textContent =
+        'الميلادي: ' + selectedDate.toLocaleDateString('ar-SA-u-ca-gregory', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('calHijri').textContent =
+        'الهجري: ' + selectedDate.toLocaleDateString('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
     updateClock();
+    renderCal();
     setInterval(updateClock, 1000);
-    window.addEventListener('online', updateClock);
-    window.addEventListener('offline', updateClock);
 
-    const cardAr = document.getElementById('cardAr');
-    const cardEn = document.getElementById('cardEn');
-    const btnBoth = document.getElementById('btnBoth');
-    const btnAr = document.getElementById('btnAr');
-    const btnEn = document.getElementById('btnEn');
+    document.getElementById('prevDay').onclick = () => { selectedDate.setDate(selectedDate.getDate() - 1); renderCal(); };
+    document.getElementById('nextDay').onclick = () => { selectedDate.setDate(selectedDate.getDate() + 1); renderCal(); };
+    document.getElementById('goToday').onclick = () => { selectedDate = new Date(); renderCal(); };
 
-    function setLangView(mode) {
-      btnBoth.classList.toggle('active', mode === 'both');
-      btnAr.classList.toggle('active', mode === 'ar');
-      btnEn.classList.toggle('active', mode === 'en');
-      cardAr.classList.toggle('hidden', mode === 'en');
-      cardEn.classList.toggle('hidden', mode === 'ar');
-    }
+    document.querySelectorAll('.tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      });
+    });
 
-    btnBoth.addEventListener('click', () => setLangView('both'));
-    btnAr.addEventListener('click', () => setLangView('ar'));
-    btnEn.addEventListener('click', () => setLangView('en'));
+    const langBtn = document.getElementById('langBtn');
+    langBtn.addEventListener('click', () => {
+      const toEn = langBtn.textContent === 'EN';
+      langBtn.textContent = toEn ? 'AR' : 'EN';
+      document.documentElement.lang = toEn ? 'en' : 'ar';
+      document.documentElement.dir = toEn ? 'ltr' : 'rtl';
+      const box = document.getElementById('panel-acticarb');
+      const ar = document.getElementById('summary-ar');
+      const en = document.getElementById('summary-en');
+      if (toEn) box.insertBefore(en, ar);
+      else box.insertBefore(ar, en);
+    });
 
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-    const installBar = document.getElementById('installBar');
-    const installText = document.getElementById('installText');
-    const installBtn = document.getElementById('installBtn');
-    let deferredPrompt = null;
-
-    if (!isStandalone) {
-      installBar.style.display = 'block';
-      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-      if (isIOS) {
-        installText.textContent = 'لتثبيت Acticarb calendar: افتحه في Safari ثم اضغط زر المشاركة ⬆️ واختر «إضافة إلى الصفحة الرئيسية».';
+    let expr = '';
+    const screen = document.getElementById('calcScreen');
+    document.getElementById('calcGrid').addEventListener('click', (e) => {
+      const k = e.target.dataset.k;
+      if (!k) return;
+      if (k === 'C') expr = '';
+      else if (k === 'B') expr = expr.slice(0, -1);
+      else if (k === '=') {
+        try {
+          const safe = expr.replace(/[^0-9+\-*/.%()]/g, '');
+          expr = safe ? String(Function('return (' + safe + ')')()) : '';
+        } catch {
+          expr = 'Error';
+        }
       } else {
-        installText.textContent = 'لتثبيت Acticarb calendar: اضغط زر التثبيت بالأسفل أو افتح القائمة ⋮ واختر «إضافة إلى الشاشة الرئيسية».';
+        expr = expr === 'Error' ? k : expr + k;
       }
+      screen.textContent = expr || '0';
+    });
+
+    let water = Number(localStorage.getItem('ac_water') || 0);
+    let steps = Number(localStorage.getItem('ac_steps') || 0);
+    const waterCount = document.getElementById('waterCount');
+    const stepsCount = document.getElementById('stepsCount');
+    waterCount.textContent = water;
+    stepsCount.textContent = steps;
+    document.getElementById('waterBtn').onclick = () => {
+      water += 1;
+      localStorage.setItem('ac_water', water);
+      waterCount.textContent = water;
+    };
+    document.getElementById('stepsBtn').onclick = () => {
+      steps += 100;
+      localStorage.setItem('ac_steps', steps);
+      stepsCount.textContent = steps;
+    };
+
+    const rems = JSON.parse(localStorage.getItem('ac_rems') || '[]');
+    function renderRems() {
+      const list = document.getElementById('remList');
+      list.innerHTML = '';
+      rems.forEach((r) => {
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.textContent = r;
+        list.appendChild(div);
+      });
     }
+    renderRems();
+    document.getElementById('remSave').onclick = () => {
+      const t = document.getElementById('remType').value;
+      const txt = document.getElementById('remText').value.trim();
+      rems.unshift(txt ? t + ': ' + txt : t);
+      localStorage.setItem('ac_rems', JSON.stringify(rems));
+      document.getElementById('remText').value = '';
+      renderRems();
+    };
 
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      installBar.style.display = 'block';
-      installBtn.style.display = 'inline-block';
-    });
+    document.getElementById('babyCalc').onclick = () => {
+      const val = document.getElementById('babyDob').value;
+      if (!val) return;
+      const days = Math.max(0, Math.floor((Date.now() - new Date(val).getTime()) / 86400000));
+      document.getElementById('babyOut').textContent =
+        'العمر التقريبي: ' + Math.floor(days / 30.4375) + ' شهر / ' + Math.floor(days / 7) + ' أسبوع.';
+    };
 
-    installBtn.addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      installBar.style.display = 'none';
-    });
+    document.getElementById('cycleCalc').onclick = () => {
+      const val = document.getElementById('lmpDate').value;
+      const len = Number(document.getElementById('cycleLen').value) || 28;
+      if (!val) return;
+      const lmp = new Date(val);
+      const next = new Date(lmp.getTime() + len * 86400000);
+      const edd = new Date(lmp.getTime() + 280 * 86400000);
+      const weeks = Math.max(0, Math.floor((Date.now() - lmp.getTime()) / (7 * 86400000)));
+      document.getElementById('cycleOut').textContent =
+        'أسبوع الحمل: ' + weeks + ' | الدورة القادمة: ' + next.toLocaleDateString('ar-SA-u-ca-gregory') +
+        ' | موعد الولادة المتوقع: ' + edd.toLocaleDateString('ar-SA-u-ca-gregory');
+    };
+
+    document.getElementById('bmiCalc').onclick = () => {
+      const w = Number(document.getElementById('weight').value);
+      const h = Number(document.getElementById('height').value);
+      const a = Number(document.getElementById('age').value);
+      const act = Number(document.getElementById('activity').value);
+      const g = document.getElementById('gender').value;
+      if (!w || !h || !a) return;
+      const bmi = w / ((h / 100) ** 2);
+      const bmr = 10 * w + 6.25 * h - 5 * a + (g === 'm' ? 5 : -161);
+      document.getElementById('bmiOut').textContent =
+        'BMI: ' + bmi.toFixed(1) + ' | BMR: ' + Math.round(bmr) + ' | TDEE: ' + Math.round(bmr * act);
+    };
+
+    const terms = [
+      'GI — Gastrointestinal / الجهاز الهضمي',
+      'IBS — Irritable Bowel Syndrome / متلازمة القولون العصبي',
+      'SIBO — Small Intestinal Bacterial Overgrowth / فرط النمو البكتيري في الأمعاء الدقيقة',
+      'FODMAP — Fermentable Oligosaccharides, Disaccharides, Monosaccharides And Polyols / كربوهيدرات قابلة للتخمر'
+    ];
+    function renderDict(q = '') {
+      const box = document.getElementById('dictList');
+      box.innerHTML = '';
+      terms.filter((t) => t.toLowerCase().includes(q.toLowerCase())).forEach((t) => {
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.textContent = t;
+        box.appendChild(div);
+      });
+    }
+    renderDict();
+    document.getElementById('dictSearch').oninput = (e) => renderDict(e.target.value);
+
+    const homeItems = JSON.parse(localStorage.getItem('ac_home') || '[]');
+    function renderHome() {
+      const box = document.getElementById('homeList');
+      box.innerHTML = '';
+      homeItems.forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.textContent = item;
+        box.appendChild(div);
+      });
+    }
+    renderHome();
+    document.getElementById('homeAdd').onclick = () => {
+      const v = document.getElementById('homeInput').value.trim();
+      if (!v) return;
+      homeItems.unshift(v);
+      localStorage.setItem('ac_home', JSON.stringify(homeItems));
+      document.getElementById('homeInput').value = '';
+      renderHome();
+    };
   </script>
 </body>
 </html>
