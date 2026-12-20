@@ -1,15 +1,27 @@
 {
-  "name": "Acticarb calendar",
-  "short_name": "Acticarb calendar",
+  "name": "Acticarb Calendar",
+  "short_name": "Acticarb",
+  "description": "ActiCarb Calendar – Always Within Reach | التقويم والأدوات الصحية واليومية",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0d3b2e",
-  "theme_color": "#0d3b2e",
+  "orientation": "portrait",
+  "background_color": "#0d4a34",
+  "theme_color": "#0d4a34",
+  "lang": "ar",
+  "dir": "rtl",
   "icons": [
     {
-      "src": "./IMG_3699.jpeg",
+      "src": "IMG_3699.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "IMG_3699.jpeg",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/jpeg",
+      "purpose": "any maskable"
     }
   ]
 }
