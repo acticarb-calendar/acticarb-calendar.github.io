@@ -1,4 +1,4 @@
-const CACHE = 'acticarb-v8';
+const CACHE = 'acticarb-v7';
 const ASSETS = ['./', './index.html', './manifest.json', './IMG_3699.jpeg'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
