@@ -1,10 +1,10 @@
 {
-  "name": "Acticarb Calendar",
-  "short_name": "Acticarb Calendar",
+  "name": "Acticarb calendar",
+  "short_name": "Acticarb calendar",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0e0f12",
-  "theme_color": "#0e0f12",
+  "background_color": "#0d3b2e",
+  "theme_color": "#0d3b2e",
   "icons": [
     {
       "src": "./IMG_3699.jpeg",

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Acticarb calendar">
+  <meta name="application-name" content="Acticarb calendar">
+  <meta name="theme-color" content="#0d3b2e">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./IMG_3699.jpeg">
+  <link rel="icon" type="image/jpeg" href="./IMG_3699.jpeg">
+  <title>Acticarb calendar</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #0d3b2e;
+      color: #fff;
+      text-align: center;
+    }
+    .box {
+      max-width: 390px;
+      margin: 18px auto;
+      background: #124d3c;
+      border: 2px solid #d4af37;
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      color: #d4af37;
+      margin-bottom: 8px;
+      direction: ltr;
+    }
+    .day {
+      font-size: 24px;
+      color: #f5d76e;
+      margin-bottom: 6px;
+    }
+    .date {
+      font-size: 21px;
+      margin-bottom: 6px;
+    }
+    .hijri {
+      font-size: 18px;
+      color: #e6f2ed;
+      margin-bottom: 10px;
+    }
+    .clock {
+      font-size: 38px;
+      font-weight: bold;
+      direction: ltr;
+      margin: 10px 0 18px;
+    }
+    img {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 12px;
+      border: 2px solid #d4af37;
+      display: block;
+      margin: 0 auto;
+    }
+    .note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #d7e6e0;
+    }
+    .info-section {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(212, 175, 55, 0.45);
+      text-align: right;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .info-section.en {
+      direction: ltr;
+      text-align: left;
+    }
+    .info-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #d4af37;
+      margin: 0 0 10px;
+    }
+    .info-subtitle {
+      font-size: 14px;
+      font-weight: bold;
+      color: #f5d76e;
+      margin: 10px 0 4px;
+    }
+    .info-section ul {
+      margin: 4px 0 8px;
+      padding-inline-start: 18px;
+    }
+    .info-section li {
+      margin-bottom: 4px;
+    }
+    .info-detail {
+      margin: 4px 0 8px;
+      font-size: 12.5px;
+      color: #e6f2ed;
+    }
+    .disclaimer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      font-size: 11px;
+      color: #cfe0da;
+      direction: ltr;
+      text-align: left;
+    }
+    .install-bar {
+      display: none;
+      max-width: 390px;
+      margin: 12px auto 0;
+      background: #d4af37;
+      color: #0d3b2e;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 1.6;
+    }
+    .install-btn {
+      display: none;
+      margin-top: 8px;
+      background: #0d3b2e;
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="brand">Acticarb calendar</div>
+    <div class="day" id="day"></div>
+    <div class="date" id="gregorian"></div>
+    <div class="hijri" id="hijri"></div>
+    <div class="clock" id="clock"></div>
+    <img src="./IMG_3699.jpeg" alt="Acticarb calendar">
+    <div class="note" id="net"></div>
+
+    <div class="info-section" dir="rtl">
+      <div class="info-title">أكتيكارب: ملخص (ACTICARB)</div>
+
+      <div class="info-subtitle">آلية العمل</div>
+      <ul>
+        <li>الفحم النشط (267 ملجم): امتصاص فيزيائي (امتزاز) لجزيئات الغاز</li>
+        <li>خلاصة اليانسون (50 ملجم): إرخاء العضلات الملساء</li>
+        <li>النتيجة: تقليل حجم الغازات + تحسين حركة الأمعاء</li>
+      </ul>
+
+      <div class="info-subtitle">الاستخدامات</div>
+      <ul>
+        <li>اضطرابات الجهاز الهضمي بعد الجراحة</li>
+      </ul>
+      <p class="info-detail"><em>الاضطرابات الوظيفية ومشكلات الحركة ومضاعفات الغازات بعد الجراحة</em></p>
+      <p class="info-detail">تُعطّل الصدمة الجراحية حركة الجهاز الهضمي الطبيعية عبر عدة آليات: إذ يثبّط التخدير حركة الأمعاء ويؤخّر إفراغ المعدة؛ ويسمح انخفاض الحركة الدودية بتراكم الغازات؛ كما يُضعف خلل العضلات الملساء العبور المعوي — مما يؤدي إلى التمدد والانتفاخ والانزعاج الذي يساعد أكتيكارب في تخفيفه.</p>
+      <ul>
+        <li>القولون العصبي المصحوب بالانتفاخ (IBS)</li>
+        <li>الانتفاخ الوظيفي وابتلاع الهواء</li>
+        <li>متلازمتا الانثناء الكبدي والطحالي للقولون</li>
+        <li>أعراض الغازات المرتبطة بفرط نمو البكتيريا في الأمعاء الدقيقة (SIBO)</li>
+        <li>عدم تحمل الطعام (اللاكتوز، الفركتوز)</li>
+        <li>الانتفاخ المرتبط بنظام FODMAP</li>
+        <li>الانتفاخ الهرموني</li>
+      </ul>
+
+      <div class="info-subtitle">التركيب والجرعة</div>
+      <ul>
+        <li>لكل قرص: 267 ملجم فحم نشط + 50 ملجم خلاصة اليانسون</li>
+        <li>الجرعة: قرصان قبل كل وجبة رئيسية</li>
+        <li>التوقيت: قبل الأكل بـ 15 إلى 30 دقيقة</li>
+        <li>طريقة التناول: مع كوب كامل من الماء</li>
+        <li>الفصل الدوائي: افصل بينه وبين الأدوية الأخرى بساعتين على الأقل (≥ 2 ساعة)</li>
+      </ul>
+    </div>
+
+    <div class="info-section en" dir="ltr" lang="en">
+      <div class="info-title">ACTICARB: Summary</div>
+
+      <div class="info-subtitle">Mechanism</div>
+      <ul>
+        <li>Activated Charcoal (267 mg): Physical adsorption of gas molecules</li>
+        <li>Anise Extract (50 mg): Smooth muscle relaxation</li>
+        <li>Result: Reduced gas volume + improved transit</li>
+      </ul>
+
+      <div class="info-subtitle">Uses</div>
+      <ul>
+        <li>Post-surgical GI challenges</li>
+      </ul>
+      <p class="info-detail"><em>Functional disorders, motility issues, and gas complications after surgery</em></p>
+      <p class="info-detail">Surgical trauma disrupts normal GI motility through multiple mechanisms: anesthesia suppresses intestinal movement and delays gastric emptying; reduced peristalsis allows gas accumulation; smooth muscle dysfunction impairs transit — leading to distension, bloating, and discomfort that ACTICARB helps relieve.</p>
+      <ul>
+        <li>IBS with bloating</li>
+        <li>Functional bloating &amp; aerophagia</li>
+        <li>Hepatic &amp; splenic flexure syndromes</li>
+        <li>SIBO-related gas symptoms</li>
+        <li>Food intolerance (lactose, fructose)</li>
+        <li>FODMAP-related bloating</li>
+        <li>Hormonal bloating</li>
+      </ul>
+
+      <div class="info-subtitle">Composition &amp; Dosage</div>
+      <ul>
+        <li>Per Tablet: 267 mg Activated Charcoal + 50 mg Anise Extract</li>
+        <li>Dosage: 2 tablets before each main meal</li>
+        <li>Timing: 15-30 minutes before eating</li>
+        <li>With: Full glass of water</li>
+        <li>Separate other medications by ≥2 hours</li>
+      </ul>
+    </div>
+
+    <div class="disclaimer">This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.</div>
+  </div>
+
+  <div class="install-bar" id="installBar">
+    <div id="installText"></div>
+    <button class="install-btn" id="installBtn">تثبيت Acticarb calendar على الشاشة</button>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('day').textContent =
+        now.toLocaleDateString('ar-SA-u-ca-gregory', { weekday: 'long' });
+      document.getElementById('gregorian').textContent =
+        now.toLocaleDateString('ar-SA-u-ca-gregory', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('hijri').textContent =
+        now.toLocaleDateString('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('clock').textContent =
+        now.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById('net').textContent = navigator.onLine
+        ? 'متصل بالنت — الوقت مضبوط تلقائياً'
+        : 'بدون نت — يعمل من ساعة الجوال';
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    window.addEventListener('online', updateClock);
+    window.addEventListener('offline', updateClock);
+
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+    const installBar = document.getElementById('installBar');
+    const installText = document.getElementById('installText');
+    const installBtn = document.getElementById('installBtn');
+    let deferredPrompt = null;
+
+    if (!isStandalone) {
+      installBar.style.display = 'block';
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (isIOS) {
+        installText.textContent = 'لتثبيت Acticarb calendar: افتحه في Safari ثم اضغط زر المشاركة ⬆️ واختر «إضافة إلى الصفحة الرئيسية».';
+      } else {
+        installText.textContent = 'لتثبيت Acticarb calendar: اضغط زر التثبيت بالأسفل أو افتح القائمة ⋮ واختر «إضافة إلى الشاشة الرئيسية».';
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBar.style.display = 'block';
+      installBtn.style.display = 'inline-block';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBar.style.display = 'none';
+    });
+  </script>
+</body>
+</html>

@@ -1,7 +1,8 @@
-const CACHE = 'acticarb-v7';
-const ASSETS = ['./', './index.html', './manifest.json', './IMG_3699.jpeg'];
+const CACHE = 'acticarb-v2';
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
+  e.waitUntil(
+    caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './IMG_3699.jpeg', './manifest.json']))
+  );
   self.skipWaiting();
 });
 self.addEventListener('activate', (e) => {
@@ -13,11 +14,5 @@ self.addEventListener('activate', (e) => {
   self.clients.claim();
 });
 self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
-  const reqUrl = e.request.url;
-  if (reqUrl.startsWith(self.location.origin)) {
-    e.respondWith(
-      caches.match(e.request).then((cached) => cached || fetch(e.request))
-    );
-  }
+  e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request)));
 });
