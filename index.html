@@ -15,552 +15,942 @@
   <style>
     * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
       margin: 0;
-      padding: 16px;
+      padding: 12px 12px 36px;
       background: #0d3b2e;
-      color: #fff;
-      text-align: center;
+      color: #f7faf8;
     }
-    .box, .panel {
-      max-width: 410px;
-      margin: 12px auto;
-      background: #124d3c;
-      border: 2px solid #d4af37;
-      border-radius: 18px;
-      padding: 18px;
-    }
-    .brand {
-      font-size: 20px;
-      font-weight: bold;
-      letter-spacing: 0.5px;
-      color: #d4af37;
-      margin-bottom: 6px;
-      direction: ltr;
-    }
-    .day { font-size: 23px; color: #f5d76e; margin-bottom: 4px; }
-    .date { font-size: 20px; margin-bottom: 4px; }
-    .hijri { font-size: 17px; color: #e6f2ed; margin-bottom: 8px; }
-    .clock {
-      font-size: 36px;
-      font-weight: bold;
-      direction: ltr;
-      margin: 8px 0 14px;
-    }
-    .hero-img {
-      width: 100%;
-      max-width: 260px;
-      border-radius: 12px;
-      border: 2px solid #d4af37;
-      display: block;
+    .wrap {
+      max-width: 540px;
       margin: 0 auto;
     }
-    .note {
-      margin-top: 10px;
-      font-size: 12.5px;
-      color: #d7e6e0;
-      line-height: 1.5;
-    }
-    .tabs {
-      max-width: 410px;
-      margin: 14px auto;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 8px;
-    }
-    .tab-btn {
       background: #124d3c;
-      color: #f5d76e;
       border: 1.5px solid #d4af37;
-      border-radius: 12px;
-      padding: 10px 8px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
     }
-    .tab-btn.active {
-      background: #d4af37;
-      color: #0d3b2e;
-    }
-    .panel { display: none; text-align: right; }
-    .panel.active { display: block; }
-    .panel h3 {
-      margin: 0 0 12px;
+    .brand {
+      font-size: 18px;
+      font-weight: 700;
       color: #f5d76e;
-      font-size: 17px;
-      text-align: center;
+      direction: ltr;
     }
-    label {
-      display: block;
-      font-size: 13px;
-      color: #e6f2ed;
-      margin: 8px 0 4px;
+    .top-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-    input, select {
-      width: 100%;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid #d4af37;
-      background: #0d3b2e;
-      color: #fff;
-      font-size: 15px;
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 14px;
     }
-    .action-btn {
-      width: 100%;
-      margin-top: 12px;
+    .btn {
       background: #d4af37;
       color: #0d3b2e;
       border: 0;
       border-radius: 10px;
-      padding: 11px;
-      font-size: 15px;
-      font-weight: bold;
+      padding: 7px 11px;
+      font-weight: 700;
       cursor: pointer;
     }
-    .result {
-      margin-top: 12px;
-      background: #0d3b2e;
+    .btn-ghost {
+      background: #0a2e24;
+      color: #f5d76e;
       border: 1px solid #d4af37;
-      border-radius: 10px;
-      padding: 11px;
-      font-size: 14px;
-      line-height: 1.65;
-      color: #f7faf8;
     }
-    .product-head {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 10px;
+    .btn-danger {
+      background: #8f2d2d;
+      color: #fff;
+      border: 1px solid #e07a7a;
     }
-    .product-thumb {
-      width: 84px;
-      height: 84px;
-      object-fit: cover;
-      border-radius: 10px;
+    .hero {
+      background: #124d3c;
       border: 2px solid #d4af37;
-      flex-shrink: 0;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 12px;
     }
-    .contact-links {
+    .day { font-size: 20px; color: #f5d76e; font-weight: 700; }
+    .date { font-size: 17px; margin-top: 4px; }
+    .hijri { font-size: 15px; color: #d7e6e0; margin-top: 3px; }
+    .clock {
+      font-size: 30px;
+      font-weight: 700;
+      direction: ltr;
+      margin: 8px 0;
+      color: #fff;
+    }
+    .net { font-size: 12px; color: #c7ddd4; }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tab {
+      background: #124d3c;
+      color: #e6f2ed;
+      border: 1px solid #2b6f5b;
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: #d4af37;
+      color: #0d3b2e;
+      border-color: #f5d76e;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: #124d3c;
+      border: 1.5px solid #d4af37;
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 11px;
+    }
+    .card h3 {
+      margin: 0 0 9px;
+      font-size: 16px;
+      color: #f5d76e;
+    }
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin-top: 10px;
     }
-    .contact-links a {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      background: #0d3b2e;
-      color: #f5d76e;
-      border: 1px solid #d4af37;
-      border-radius: 10px;
-      padding: 9px 6px;
-      font-size: 13.5px;
-      font-weight: bold;
-    }
-    .calc-display {
-      background: #0d3b2e;
-      color: #fff;
-      font-size: 26px;
-      text-align: right;
-      padding: 12px;
-      border-radius: 10px;
-      margin-bottom: 10px;
-      min-height: 44px;
-      overflow-x: auto;
-      direction: ltr;
-    }
-    .calc-grid {
+    .grid-3 {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      direction: ltr;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
-    .qr-img {
-      width: 170px;
-      height: 170px;
-      background: #fff;
+    .stat {
+      background: #0d3b2e;
+      border: 1px solid #2b6f5b;
+      border-radius: 10px;
       padding: 8px;
+      text-align: center;
+    }
+    .stat .lbl { font-size: 12px; color: #c7ddd4; }
+    .stat .val { font-size: 16px; font-weight: 700; color: #fff; margin-top: 3px; }
+    .row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .row > input, .row > select, .row > textarea {
+      flex: 1 1 120px;
+      min-width: 0;
+      padding: 8px 9px;
+      border-radius: 9px;
+      border: 1px solid #3c846f;
+      background: #0a2e24;
+      color: #fff;
+    }
+    .list {
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #0d3b2e;
+      border: 1px solid #276351;
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .list li.done span.txt {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+    .badge {
+      display: inline-block;
+      background: #1d6b54;
+      color: #f5d76e;
+      padding: 2px 7px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .product-img {
+      width: 100%;
+      max-width: 280px;
       border-radius: 12px;
+      border: 2px solid #d4af37;
       display: block;
-      margin: 10px auto;
+      margin: 0 auto 10px;
+    }
+    .muted {
+      font-size: 12px;
+      color: #c7ddd4;
+      line-height: 1.6;
+      margin: 4px 0;
     }
     .install-bar {
       display: none;
-      max-width: 410px;
-      margin: 12px auto 0;
       background: #d4af37;
       color: #0d3b2e;
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      font-weight: bold;
-      line-height: 1.6;
-    }
-    .install-btn {
-      display: none;
-      margin-top: 8px;
-      background: #0d3b2e;
-      color: #fff;
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 18px;
-      font-size: 14px;
-      font-weight: bold;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <div class="brand">Acticarb calendar</div>
-    <div class="day" id="day"></div>
-    <div class="date" id="gregorian"></div>
-    <div class="hijri" id="hijri"></div>
-    <div class="clock" id="clock"></div>
-    <img class="hero-img" src="./IMG_3699.jpeg" alt="Acticarb calendar">
-    <div class="note" id="net"></div>
-  </div>
-
-  <div class="tabs">
-    <button type="button" class="tab-btn active" onclick="openTab('product', this)">عن Acticarb</button>
-    <button type="button" class="tab-btn" onclick="openTab('pregnancy', this)">حاسبة الحمل</button>
-    <button type="button" class="tab-btn" onclick="openTab('period', this)">الدورة القادمة</button>
-    <button type="button" class="tab-btn" onclick="openTab('bmi', this)">حاسبة BMI</button>
-    <button type="button" class="tab-btn" onclick="openTab('bmr', this)">BMR و TDEE</button>
-    <button type="button" class="tab-btn" onclick="openTab('calc', this)">الآلة الحاسبة</button>
-    <button type="button" class="tab-btn" style="grid-column:span 2;" onclick="openTab('share', this)">مشاركة التطبيق ورمز QR</button>
-  </div>
-
-  <div id="tab-product" class="panel active">
-    <h3>بطاقة تعريف المنتج — Acticarb</h3>
-    <div class="product-head">
-      <img class="product-thumb" src="./IMG_3699.jpeg" alt="Acticarb">
-      <div style="font-size:13.5px;line-height:1.6;">
-        <strong style="color:#f5d76e;">ACTICARB (أكتيكارب)</strong><br>
-        بطاقة تعريفية سريعة تُحفظ داخل الجهاز وتعمل بدون إنترنت.
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">Acticarb calendar</div>
+      <div class="top-actions">
+        <button class="btn btn-ghost" id="langBtn" type="button">EN</button>
+        <button class="btn btn-danger" id="resetBtn" type="button" data-ar="تصفير الكل" data-en="Reset All">تصفير الكل</button>
       </div>
     </div>
-    <div class="result">
-      <strong>التركيب والتركيز (لكل قرص):</strong><br>
-      • فحم نشط (Activated Charcoal): 267 مجم.<br>
-      • مستخلص اليانسون (Anise Extract): 50 مجم.<br><br>
-      <strong>الجرعة وطريقة الاستخدام:</strong><br>
-      • الجرعة: قرصان (2 tablets) قبل كل وجبة رئيسية.<br>
-      • التوقيت: قبل الأكل بـ 15–30 دقيقة.<br>
-      • يُؤخذ مع كوب كامل من الماء.<br>
-      • يُفصل عن الأدوية الأخرى بمدة لا تقل عن ساعتين (≥2 hours).<br><br>
-      <strong>آلية العمل (Mechanism):</strong><br>
-      • الفحم النشط (267 مجم): امتزاز فيزيائي لجزيئات الغازات (Physical adsorption).<br>
-      • مستخلص اليانسون (50 مجم): إرخاء العضلات الملساء.<br>
-      • النتيجة: تقليل حجم الغازات وتحسين حركة الأمعاء.<br><br>
-      <strong>الاستخدامات (Uses):</strong><br>
-      • تحديات الجهاز الهضمي بعد الجراحة (الاضطرابات الوظيفية ومشكلات الحركة ومضاعفات الغازات بعد العمليات، حيث يثبّط التخدير حركة الأمعاء ويؤخر إفراغ المعدة، ويسمح ضعف الحركة بتراكم الغازات والانتفاخ والانزعاج).<br>
-      • القولون العصبي المصحوب بالانتفاخ (IBS with bloating).<br>
-      • الانتفاخ الوظيفي وابتلاع الهواء (aerophagia).<br>
-      • متلازمتا الثنية الكبدية والطحالية (Hepatic &amp; splenic flexure syndromes).<br>
-      • أعراض الغازات المرتبطة بفرط نمو البكتيريا في الأمعاء الدقيقة (SIBO).<br>
-      • عدم تحمل بعض الأطعمة (اللاكتوز والفركتوز).<br>
-      • الانتفاخ المرتبط بأطعمة FODMAP.<br>
-      • الانتفاخ الهرموني.
+
+    <div class="hero">
+      <div class="day" id="day"></div>
+      <div class="date" id="gregorian"></div>
+      <div class="hijri" id="hijri"></div>
+      <div class="clock" id="clock"></div>
+      <div class="net" id="net"></div>
     </div>
-    <div class="contact-links">
-      <a href="https://wa.me/966500000000" target="_blank" rel="noopener">واتساب الرسمي</a>
-      <a href="https://acticarb-calendar.github.io/" target="_blank" rel="noopener">رابط التطبيق</a>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="today" data-ar="اليوم والصلوات" data-en="Today & Prayer">اليوم والصلوات</button>
+      <button class="tab" data-tab="product" data-ar="المنتج" data-en="Product">المنتج</button>
+      <button class="tab" data-tab="child" data-ar="الأطفال" data-en="Child">الأطفال</button>
+      <button class="tab" data-tab="health" data-ar="الصحة والحمل" data-en="Health & OB">الصحة والحمل</button>
+      <button class="tab" data-tab="dict" data-ar="القاموس الطبي" data-en="Medical Dict">القاموس الطبي</button>
+      <button class="tab" data-tab="life" data-ar="المنزل والسيارة" data-en="Home & Car">المنزل والسيارة</button>
     </div>
-    <div class="note">معلومات تعريفية عامة ولا تغني عن استشارة الطبيب أو الصيدلي.</div>
-  </div>
 
-  <div id="tab-pregnancy" class="panel">
-    <h3>حساب عمر الحمل وموعد الولادة</h3>
-    <label for="pregLmp">أول يوم في آخر دورة شهرية</label>
-    <input type="date" id="pregLmp">
-    <label for="pregCycle">طول الدورة المعتاد (بالأيام)</label>
-    <input type="number" id="pregCycle" value="28" min="21" max="40">
-    <button type="button" class="action-btn" onclick="calcPregnancy()">احسب عمر الحمل وموعد الولادة</button>
-    <div id="pregOut" class="result" style="display:none;"></div>
-  </div>
+    <!-- TODAY, PRAYER, WEATHER, ALARMS -->
+    <section class="panel active" id="panel-today">
+      <div class="card">
+        <h3 data-ar="مواقيت الصلاة والشروق" data-en="Prayer Times & Sunrise">مواقيت الصلاة والشروق</h3>
+        <div class="row">
+          <input type="number" step="any" id="latInput" placeholder="Latitude (26.4207)">
+          <input type="number" step="any" id="lngInput" placeholder="Longitude (50.0888)">
+          <button class="btn" id="calcPrayerBtn" type="button" data-ar="حساب" data-en="Update">حساب</button>
+          <button class="btn btn-ghost" id="geoBtn" type="button" data-ar="موقعي" data-en="GPS">موقعي</button>
+        </div>
+        <div class="grid-3" id="prayerGrid"></div>
+        <div class="muted" id="prayerNote"></div>
+      </div>
 
-  <div id="tab-period" class="panel">
-    <h3>حساب موعد الدورة الشهرية القادمة</h3>
-    <label for="periodLmp">أول يوم في آخر دورة</label>
-    <input type="date" id="periodLmp">
-    <label for="periodCycle">طول الدورة المعتاد (بالأيام)</label>
-    <input type="number" id="periodCycle" value="28" min="21" max="40">
-    <button type="button" class="action-btn" onclick="calcPeriod()">احسب الموعد القادم</button>
-    <div id="periodOut" class="result" style="display:none;"></div>
-  </div>
+      <div class="card">
+        <h3 data-ar="درجة الحرارة وحالة الجو" data-en="Temperature & Weather">درجة الحرارة وحالة الجو</h3>
+        <div class="row">
+          <input type="text" id="wTemp" placeholder="درجة الحرارة °C / Temp">
+          <input type="text" id="wCond" placeholder="حالة الجو (صحو، غائم، حار...)">
+          <button class="btn" id="saveWeatherBtn" type="button" data-ar="حفظ" data-en="Save">حفظ</button>
+        </div>
+        <div class="muted" id="weatherSummary"></div>
+      </div>
 
-  <div id="tab-bmi" class="panel">
-    <h3>حاسبة مؤشر كتلة الجسم (BMI)</h3>
-    <label for="bmiWeight">الوزن (كجم)</label>
-    <input type="number" id="bmiWeight" placeholder="مثال: 75" step="0.1">
-    <label for="bmiHeight">الطول (سم)</label>
-    <input type="number" id="bmiHeight" placeholder="مثال: 175" step="0.1">
-    <button type="button" class="action-btn" onclick="calcBMI()">احسب BMI</button>
-    <div id="bmiOut" class="result" style="display:none;"></div>
-  </div>
+      <div class="card">
+        <h3 data-ar="المنبه ومنبه الذكرى المعينة" data-en="Alarm & Special Memory Reminder">المنبه ومنبه الذكرى المعينة</h3>
+        <div class="row">
+          <input type="text" id="alarmTitle" placeholder="اسم المنبه أو الذكرى / Title">
+          <select id="alarmType">
+            <option value="alarm">منبه يومي / Alarm</option>
+            <option value="memory">ذكرى معينة / Memory</option>
+          </select>
+        </div>
+        <div class="row">
+          <input type="date" id="alarmDate">
+          <input type="time" id="alarmTime">
+          <button class="btn" id="addAlarmBtn" type="button" data-ar="إضافة" data-en="Add">إضافة</button>
+        </div>
+        <ul class="list" id="alarmList"></ul>
+      </div>
+    </section>
 
-  <div id="tab-bmr" class="panel">
-    <h3>حاسبة الأيض (BMR) والسعرات اليومية (TDEE)</h3>
-    <label for="bmrSex">الجنس</label>
-    <select id="bmrSex">
-      <option value="male">ذكر</option>
-      <option value="female">أنثى</option>
-    </select>
-    <label for="bmrAge">العمر (سنة)</label>
-    <input type="number" id="bmrAge" placeholder="مثال: 30">
-    <label for="bmrWeight">الوزن (كجم)</label>
-    <input type="number" id="bmrWeight" placeholder="مثال: 75" step="0.1">
-    <label for="bmrHeight">الطول (سم)</label>
-    <input type="number" id="bmrHeight" placeholder="مثال: 175" step="0.1">
-    <label for="bmrActivity">مستوى النشاط اليومي</label>
-    <select id="bmrActivity">
-      <option value="1.2">قليل الحركة (عمل مكتبي)</option>
-      <option value="1.375">نشاط خفيف (1–3 أيام أسبوعياً)</option>
-      <option value="1.55">نشاط متوسط (3–5 أيام أسبوعياً)</option>
-      <option value="1.725">نشاط عالٍ (6–7 أيام أسبوعياً)</option>
-      <option value="1.9">نشاط رياضي مكثف جداً</option>
-    </select>
-    <button type="button" class="action-btn" onclick="calcBMR()">احسب BMR و TDEE</button>
-    <div id="bmrOut" class="result" style="display:none;"></div>
-  </div>
+    <!-- PRODUCT -->
+    <section class="panel" id="panel-product">
+      <div class="card">
+        <h3 data-ar="المنتج — Acticarb" data-en="Product — Acticarb">المنتج — Acticarb</h3>
+        <img class="product-img" src="./IMG_3699.jpeg" alt="Acticarb calendar">
+        <div class="row">
+          <input type="text" id="prodName" placeholder="اسم المنتج / Product name">
+          <input type="text" id="prodBatch" placeholder="رقم التشغيلة أو الصلاحية / Batch or Expiry">
+        </div>
+        <div class="row">
+          <textarea id="prodNotes" rows="3" placeholder="ملاحظات وتفاصيل إضافية عن المنتج / Product notes"></textarea>
+        </div>
+        <button class="btn" id="saveProdBtn" type="button" data-ar="حفظ تفاصيل المنتج" data-en="Save Product Info">حفظ تفاصيل المنتج</button>
+        <div class="muted" id="prodSaved"></div>
+      </div>
+    </section>
 
-  <div id="tab-calc" class="panel">
-    <h3>الآلة الحاسبة</h3>
-    <div id="calcDisplay" class="calc-display">0</div>
-    <div id="calcKeys" class="calc-grid"></div>
-  </div>
+    <!-- CHILD -->
+    <section class="panel" id="panel-child">
+      <div class="card">
+        <h3 data-ar="حساب عمر الطفل بالأشهر والأسابيع" data-en="Child Age (Months & Weeks)">حساب عمر الطفل بالأشهر والأسابيع</h3>
+        <div class="row">
+          <input type="date" id="childDob">
+          <button class="btn" id="calcChildBtn" type="button" data-ar="حساب العمر" data-en="Calculate">حساب العمر</button>
+        </div>
+        <div class="grid-3" id="childAgeGrid"></div>
+      </div>
 
-  <div id="tab-share" class="panel">
-    <h3>مشاركة تطبيق Acticarb calendar</h3>
-    <img class="qr-img" src="./qrcode.png" alt="QR Code" onerror="this.style.display='none';document.getElementById('qrHint').style.display='block';">
-    <div id="qrHint" class="note" style="display:none;text-align:center;">
-      لعرض رمز QR بدون إنترنت، ارفع صورة باسم <span style="direction:ltr;display:inline-block;">qrcode.png</span> داخل المستودع وأضفها في <span style="direction:ltr;display:inline-block;">sw.js</span>.
+      <div class="card">
+        <h3 data-ar="متابعة وزن وطول الطفل حسب العمر" data-en="Child Weight & Height Tracker">متابعة وزن وطول الطفل حسب العمر</h3>
+        <div class="row">
+          <input type="date" id="growthDate">
+          <input type="number" step="0.1" id="growthWeight" placeholder="الوزن كجم / Weight kg">
+          <input type="number" step="0.1" id="growthHeight" placeholder="الطول سم / Height cm">
+          <button class="btn" id="addGrowthBtn" type="button" data-ar="تسجيل" data-en="Log">تسجيل</button>
+        </div>
+        <ul class="list" id="growthList"></ul>
+      </div>
+
+      <div class="card">
+        <h3 data-ar="جدول تطعيمات الأطفال مع التنبيهات" data-en="Child Vaccination Schedule & Alerts">جدول تطعيمات الأطفال مع التنبيهات</h3>
+        <div class="row">
+          <input type="text" id="vaxName" placeholder="اسم التطعيم / Vaccine">
+          <input type="date" id="vaxDate">
+          <button class="btn" id="addVaxBtn" type="button" data-ar="إضافة" data-en="Add">إضافة</button>
+        </div>
+        <ul class="list" id="vaxList"></ul>
+      </div>
+    </section>
+
+    <!-- HEALTH, WATER, STEPS, PREGNANCY -->
+    <section class="panel" id="panel-health">
+      <div class="card">
+        <h3 data-ar="💧 تذكير بشرب الماء" data-en="💧 Water Intake Tracker">💧 تذكير بشرب الماء</h3>
+        <div class="row" style="align-items:center;">
+          <span class="badge" id="waterCount">0 / 8</span>
+          <button class="btn" id="addWaterBtn" type="button" data-ar="+ كوب ماء" data-en="+1 Cup">+ كوب ماء</button>
+          <button class="btn btn-ghost" id="resetWaterBtn" type="button" data-ar="تصفير الماء" data-en="Reset">تصفير الماء</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-ar="🚶 عداد المشي والخطوات" data-en="🚶 Steps & Walking Counter">🚶 عداد المشي والخطوات</h3>
+        <div class="row" style="align-items:center;">
+          <span class="badge" id="stepsCount">0</span>
+          <button class="btn" id="addSteps100" type="button">+100</button>
+          <button class="btn" id="addSteps500" type="button">+500</button>
+          <button class="btn" id="addSteps1000" type="button">+1000</button>
+          <button class="btn btn-ghost" id="resetStepsBtn" type="button" data-ar="تصفير" data-en="Reset">تصفير</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-ar="تذكير بمواعيد الأدوية والفحوصات الدورية" data-en="Medications & Periodic Checkups">تذكير بمواعيد الأدوية والفحوصات الدورية</h3>
+        <div class="row">
+          <select id="medType">
+            <option value="med">دواء / Medication</option>
+            <option value="checkup">فحص دوري / Checkup</option>
+          </select>
+          <input type="text" id="medName" placeholder="الاسم / Name">
+          <input type="time" id="medTime">
+          <input type="date" id="medDate">
+          <button class="btn" id="addMedBtn" type="button" data-ar="إضافة" data-en="Add">إضافة</button>
+        </div>
+        <ul class="list" id="medList"></ul>
+      </div>
+
+      <div class="card">
+        <h3 data-ar="متابعة الحمل وحاسبة موعد الولادة" data-en="Pregnancy Tracker & Due Date">متابعة الحمل وحاسبة موعد الولادة</h3>
+        <div class="row">
+          <input type="date" id="lmpInput">
+          <button class="btn" id="calcPregBtn" type="button" data-ar="حساب" data-en="Calculate">حساب</button>
+        </div>
+        <div class="grid-3" id="pregGrid"></div>
+      </div>
+    </section>
+
+    <!-- MEDICAL DICTIONARY & ABBREVIATIONS (OB/GYN + INTERNAL MEDICINE) -->
+    <section class="panel" id="panel-dict">
+      <div class="card">
+        <h3 data-ar="قاموس المصطلحات الطبية (نساء وباطنية) — يدعم الإضافة اليدوية" data-en="Medical Dictionary (OB/GYN & Internal) — Manual Add">قاموس المصطلحات الطبية (نساء وباطنية) — يدعم الإضافة اليدوية</h3>
+        <div class="row">
+          <input type="text" id="dictSearch" placeholder="ابحث بالعربي أو الإنجليزي أو الاختصار / Search">
+          <select id="dictFilter">
+            <option value="all">الكل / All</option>
+            <option value="obgyn">نساء وتوليد / OB-GYN</option>
+            <option value="internal">باطنية / Internal Medicine</option>
+            <option value="abbr">اختصارات / Abbreviations</option>
+          </select>
+        </div>
+        <div class="row">
+          <input type="text" id="newEn" placeholder="English term / Abbr">
+          <input type="text" id="newAr" placeholder="المعنى بالعربية">
+          <select id="newCat">
+            <option value="obgyn">نساء وتوليد / OB-GYN</option>
+            <option value="internal">باطنية / Internal Medicine</option>
+            <option value="abbr">اختصار / Abbreviation</option>
+          </select>
+          <button class="btn" id="addDictBtn" type="button" data-ar="إضافة يدوية" data-en="Add Entry">إضافة يدوية</button>
+        </div>
+        <ul class="list" id="dictList"></ul>
+      </div>
+    </section>
+
+    <!-- HOME, EVENTS, SHOPPING, CAR OIL -->
+    <section class="panel" id="panel-life">
+      <div class="card">
+        <h3 data-ar="تقويم المناسبات العائلية" data-en="Family Events Calendar">تقويم المناسبات العائلية</h3>
+        <div class="row">
+          <input type="text" id="evTitle" placeholder="المناسبة / Event">
+          <input type="date" id="evDate">
+          <button class="btn" id="addEvBtn" type="button" data-ar="إضافة" data-en="Add">إضافة</button>
+        </div>
+        <ul class="list" id="evList"></ul>
+      </div>
+
+      <div class="card">
+        <h3 data-ar="قائمة مشتريات المنزل" data-en="Home Shopping List">قائمة مشتريات المنزل</h3>
+        <div class="row">
+          <input type="text" id="shopItem" placeholder="صنف / Item">
+          <button class="btn" id="addShopBtn" type="button" data-ar="إضافة" data-en="Add">إضافة</button>
+        </div>
+        <ul class="list" id="shopList"></ul>
+      </div>
+
+      <div class="card">
+        <h3 data-ar="تذكير بتغيير زيت السيارة" data-en="Car Oil Change Reminder">تذكير بتغيير زيت السيارة</h3>
+        <div class="row">
+          <input type="number" id="oilCurrentKm" placeholder="العداد الحالي كم / Current km">
+          <input type="number" id="oilNextKm" placeholder="التغيير القادم كم / Next km">
+          <input type="date" id="oilDate">
+          <button class="btn" id="saveOilBtn" type="button" data-ar="حفظ" data-en="Save">حفظ</button>
+        </div>
+        <div class="muted" id="oilSummary"></div>
+      </div>
+    </section>
+
+    <div class="card muted" style="text-align:center;">
+      This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
     </div>
-    <button type="button" class="action-btn" onclick="shareApp()">مشاركة أو نسخ رابط التطبيق</button>
-    <div id="shareOut" class="result" style="display:none;text-align:center;"></div>
-  </div>
 
-  <div class="install-bar" id="installBar">
-    <div id="installText"></div>
-    <button class="install-btn" id="installBtn">تثبيت Acticarb calendar على الشاشة</button>
+    <div class="install-bar" id="installBar">
+      <div id="installText"></div>
+      <button class="btn" id="installBtn" type="button" style="display:none;margin-top:8px;background:#0d3b2e;color:#fff;">تثبيت Acticarb calendar على الشاشة</button>
+    </div>
   </div>
 
   <script>
-    const APP_URL = 'https://acticarb-calendar.github.io/';
-
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
-    function openTab(name, btn) {
-      document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-      document.getElementById('tab-' + name).classList.add('active');
-      btn.classList.add('active');
+    const STORAGE_KEY = 'acticarb_calendar_state_v1';
+    const DEFAULT_DICT = [
+      { en: 'LMP (Last Menstrual Period)', ar: 'أول يوم في آخر دورة شهرية', cat: 'obgyn' },
+      { en: 'EDD (Estimated Due Date)', ar: 'الموعد المتوقع للولادة', cat: 'obgyn' },
+      { en: 'Preeclampsia', ar: 'تسمم الحمل (ارتفاع الضغط مع بروتين بالبول)', cat: 'obgyn' },
+      { en: 'Gestational Diabetes (GDM)', ar: 'سكري الحمل', cat: 'obgyn' },
+      { en: 'Placenta Previa', ar: 'المشيمة المنزاحة', cat: 'obgyn' },
+      { en: 'PCOS (Polycystic Ovary Syndrome)', ar: 'متلازمة تكيس المبايض', cat: 'obgyn' },
+      { en: 'Dysmenorrhea', ar: 'عسر الطمث (آلام الدورة الشهرية)', cat: 'obgyn' },
+      { en: 'HTN (Hypertension)', ar: 'ارتفاع ضغط الدم', cat: 'internal' },
+      { en: 'DM (Diabetes Mellitus)', ar: 'داء السكري', cat: 'internal' },
+      { en: 'GERD', ar: 'الارتجاع المعدي المريئي', cat: 'internal' },
+      { en: 'IBS (Irritable Bowel Syndrome)', ar: 'متلازمة القولون العصبي', cat: 'internal' },
+      { en: 'Anemia', ar: 'فقر الدم (الأنيميا)', cat: 'internal' },
+      { en: 'Hypothyroidism', ar: 'قصور الغدة الدرقية', cat: 'internal' },
+      { en: 'CBC', ar: 'تحليل صورة الدم الكاملة', cat: 'abbr' },
+      { en: 'HbA1c', ar: 'تحليل السكر التراكمي', cat: 'abbr' },
+      { en: 'BP', ar: 'ضغط الدم', cat: 'abbr' },
+      { en: 'HR', ar: 'معدل نبضات القلب', cat: 'abbr' },
+      { en: 'TSH', ar: 'الهرمون المحفز للغدة الدرقية', cat: 'abbr' },
+      { en: 'BID / TID', ar: 'مرتان يومياً / ثلاث مرات يومياً', cat: 'abbr' }
+    ];
+
+    const DEFAULT_VAX = [
+      { name: 'عند الولادة: BCG + HepB', date: '', done: false },
+      { name: 'عمر شهرين: السداسي + الروتا + المكورات الرئوية', date: '', done: false },
+      { name: 'عمر 4 أشهر: السداسي + الروتا + المكورات الرئوية', date: '', done: false },
+      { name: 'عمر 6 أشهر: السداسي + شلل الأطفال الفموي', date: '', done: false },
+      { name: 'عمر 12 شهراً: الثلاثي الفيروسي MMR + المكورات', date: '', done: false }
+    ];
+
+    function defaultState() {
+      return {
+        lang: 'ar',
+        lat: 26.4207,
+        lng: 50.0888,
+        weather: { temp: '', cond: '' },
+        alarms: [],
+        product: { name: 'Acticarb', batch: '', notes: '' },
+        childDob: '',
+        growth: [],
+        vax: DEFAULT_VAX.map((v) => ({ ...v })),
+        water: 0,
+        steps: 0,
+        meds: [],
+        lmp: '',
+        dict: DEFAULT_DICT.map((d) => ({ ...d })),
+        events: [],
+        shop: [],
+        oil: { currentKm: '', nextKm: '', date: '' }
+      };
     }
 
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return Object.assign(defaultState(), JSON.parse(raw));
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function applyLang() {
+      const isEn = state.lang === 'en';
+      document.documentElement.lang = isEn ? 'en' : 'ar';
+      document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+      document.getElementById('langBtn').textContent = isEn ? 'AR' : 'EN';
+      document.querySelectorAll('[data-ar]').forEach((el) => {
+        el.textContent = isEn ? el.getAttribute('data-en') : el.getAttribute('data-ar');
+      });
+      updateClock();
+      renderPrayers();
+      renderAll();
+    }
+
+    document.getElementById('langBtn').addEventListener('click', () => {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      saveState();
+      applyLang();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      const msg = state.lang === 'en'
+        ? 'Reset all saved data to default?'
+        : 'هل تريد تصفير جميع البيانات المحفوظة والعودة للوضع الافتراضي؟';
+      if (!confirm(msg)) return;
+      state = defaultState();
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      saveState();
+      applyLang();
+    });
+
+    document.querySelectorAll('.tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach((t) => t.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    let lastFiredMinute = '';
     function updateClock() {
       const now = new Date();
+      const loc = state.lang === 'en' ? 'en-US' : 'ar-SA-u-ca-gregory';
       document.getElementById('day').textContent =
-        now.toLocaleDateString('ar-SA-u-ca-gregory', { weekday: 'long' });
+        now.toLocaleDateString(loc, { weekday: 'long' });
       document.getElementById('gregorian').textContent =
-        now.toLocaleDateString('ar-SA-u-ca-gregory', { day: 'numeric', month: 'long', year: 'numeric' });
+        now.toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
       document.getElementById('hijri').textContent =
         now.toLocaleDateString('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' });
       document.getElementById('clock').textContent =
-        now.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        now.toLocaleTimeString(state.lang === 'en' ? 'en-US' : 'ar-SA', {
+          hour: '2-digit', minute: '2-digit', second: '2-digit'
+        });
       document.getElementById('net').textContent = navigator.onLine
-        ? 'متصل بالنت — الوقت مضبوط تلقائياً'
-        : 'بدون نت — يعمل من ساعة الجوال';
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-    window.addEventListener('online', updateClock);
-    window.addEventListener('offline', updateClock);
+        ? (state.lang === 'en' ? 'Online — synced with device time' : 'متصل بالنت — الوقت مضبوط تلقائياً')
+        : (state.lang === 'en' ? 'Offline — running from device clock' : 'بدون نت — يعمل من ساعة الجوال');
 
-    function formatGreg(d) {
-      return d.toLocaleDateString('ar-SA-u-ca-gregory', { day: 'numeric', month: 'long', year: 'numeric' });
-    }
-
-    function calcPregnancy() {
-      const lmpVal = document.getElementById('pregLmp').value;
-      const cycle = parseInt(document.getElementById('pregCycle').value, 10) || 28;
-      const out = document.getElementById('pregOut');
-      if (!lmpVal) {
-        out.style.display = 'block';
-        out.textContent = 'أدخل تاريخ أول يوم في آخر دورة.';
-        return;
+      const hm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      const ymd = now.toISOString().slice(0, 10);
+      if (hm !== lastFiredMinute) {
+        lastFiredMinute = hm;
+        state.alarms.forEach((a) => {
+          if (a.time === hm && (!a.date || a.date === ymd)) {
+            alert((state.lang === 'en' ? 'Reminder: ' : 'تذكير: ') + a.title);
+          }
+        });
+        state.meds.forEach((m) => {
+          if (m.time === hm && (!m.date || m.date === ymd)) {
+            alert((state.lang === 'en' ? 'Health reminder: ' : 'تذكير صحي: ') + m.name);
+          }
+        });
       }
-      const start = new Date(lmpVal + 'T12:00:00');
-      const adjustedStart = new Date(start.getTime() + (cycle - 28) * 86400000);
-      const due = new Date(adjustedStart.getTime() + 280 * 86400000);
-      const today = new Date();
-      const diffDays = Math.max(0, Math.floor((today - adjustedStart) / 86400000));
-      const weeks = Math.floor(diffDays / 7);
-      const days = diffDays % 7;
-      const month = Math.min(9, Math.floor(weeks / 4.33) + 1);
-      out.style.display = 'block';
-      out.innerHTML =
-        `عمر الحمل التقديري: <strong>${weeks} أسبوعاً و${days} أيام</strong> (الشهر ${month})<br>` +
-        `موعد الولادة المتوقع: <strong>${formatGreg(due)}</strong><br>` +
-        `<small>تقدير حسابي فقط ولا يغني عن فحص السونار ومتابعة الطبيب.</small>`;
     }
 
-    function calcPeriod() {
-      const lmpVal = document.getElementById('periodLmp').value;
-      const cycle = parseInt(document.getElementById('periodCycle').value, 10) || 28;
-      const out = document.getElementById('periodOut');
-      if (!lmpVal) {
-        out.style.display = 'block';
-        out.textContent = 'أدخل تاريخ أول يوم في آخر دورة.';
-        return;
+    // Approximate offline solar prayer times (Umm al-Qura angles: Fajr 18.5°, Isha +90m)
+    function deg2rad(d) { return (d * Math.PI) / 180; }
+    function rad2deg(r) { return (r * 180) / Math.PI; }
+    function fmtHours(h) {
+      h = ((h % 24) + 24) % 24;
+      const hh = Math.floor(h);
+      const mm = Math.floor((h - hh) * 60);
+      return String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
+    }
+    function renderPrayers() {
+      const lat = Number(state.lat) || 26.4207;
+      const lng = Number(state.lng) || 50.0888;
+      document.getElementById('latInput').value = lat;
+      document.getElementById('lngInput').value = lng;
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 0);
+      const doy = Math.floor((now - start) / 86400000);
+      const gamma = ((2 * Math.PI) / 365) * (doy - 1);
+      const eqTime = 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma)
+        - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
+      const decl = 0.006918 - 0.399912 * Math.cos(gamma) + 0.070257 * Math.sin(gamma)
+        - 0.006758 * Math.cos(2 * gamma) + 0.000907 * Math.sin(2 * gamma)
+        - 0.002697 * Math.cos(3 * gamma) + 0.00148 * Math.sin(3 * gamma);
+      const tz = -now.getTimezoneOffset() / 60;
+      const noon = 12 + tz - lng / 15 - eqTime / 60;
+
+      function hourAngle(zenithDeg) {
+        const cosH = (Math.cos(deg2rad(zenithDeg)) - Math.sin(deg2rad(lat)) * Math.sin(decl))
+          / (Math.cos(deg2rad(lat)) * Math.cos(decl));
+        if (cosH > 1 || cosH < -1) return 6;
+        return rad2deg(Math.acos(cosH)) / 15;
       }
-      const start = new Date(lmpVal + 'T12:00:00');
-      const next = new Date(start.getTime() + cycle * 86400000);
-      const fertile = new Date(next.getTime() - 14 * 86400000);
-      out.style.display = 'block';
-      out.innerHTML =
-        `الموعد المتوقع للدورة القادمة: <strong>${formatGreg(next)}</strong><br>` +
-        `التقدير التقريبي للتبويض: <strong>${formatGreg(fertile)}</strong><br>` +
-        `<small>تقدير تقريبي فقط ولا يُعتمد عليه كوسيلة لمنع الحمل.</small>`;
+      const sunriseH = hourAngle(90.833);
+      const fajrH = hourAngle(108.5);
+      const asrAlt = rad2deg(Math.atan(1 / (1 + Math.tan(Math.abs(deg2rad(lat) - decl)))));
+      const asrH = hourAngle(90 - asrAlt);
+
+      const items = [
+        { ar: 'الفجر', en: 'Fajr', t: fmtHours(noon - fajrH) },
+        { ar: 'الشروق', en: 'Sunrise', t: fmtHours(noon - sunriseH) },
+        { ar: 'الظهر', en: 'Dhuhr', t: fmtHours(noon + 0.03) },
+        { ar: 'العصر', en: 'Asr', t: fmtHours(noon + asrH) },
+        { ar: 'المغرب', en: 'Maghrib', t: fmtHours(noon + sunriseH) },
+        { ar: 'العشاء', en: 'Isha', t: fmtHours(noon + sunriseH + 1.5) }
+      ];
+      document.getElementById('prayerGrid').innerHTML = items.map((it) =>
+        `<div class="stat"><div class="lbl">${state.lang === 'en' ? it.en : it.ar}</div><div class="val" dir="ltr">${it.t}</div></div>`
+      ).join('');
+      document.getElementById('prayerNote').textContent = state.lang === 'en'
+        ? 'Offline solar estimate (Umm al-Qura angles).'
+        : 'حساب فلكي محلي بدون إنترنت (زاوية الفجر 18.5° والعشاء بعد المغرب بساعة ونصف).';
     }
 
-    function calcBMI() {
-      const w = parseFloat(document.getElementById('bmiWeight').value);
-      const hCm = parseFloat(document.getElementById('bmiHeight').value);
-      const out = document.getElementById('bmiOut');
-      if (!w || !hCm || hCm <= 0) {
-        out.style.display = 'block';
-        out.textContent = 'أدخل الوزن والطول بشكل صحيح.';
-        return;
-      }
-      const h = hCm / 100;
-      const bmi = w / (h * h);
-      let label = 'وزن طبيعي';
-      if (bmi < 18.5) label = 'نقص في الوزن';
-      else if (bmi >= 30) label = 'سمنة';
-      else if (bmi >= 25) label = 'زيادة في الوزن';
-      out.style.display = 'block';
-      out.innerHTML = `مؤشر كتلة الجسم: <strong>${bmi.toFixed(1)}</strong> (${label})`;
-    }
-
-    function calcBMR() {
-      const sex = document.getElementById('bmrSex').value;
-      const age = parseFloat(document.getElementById('bmrAge').value);
-      const w = parseFloat(document.getElementById('bmrWeight').value);
-      const h = parseFloat(document.getElementById('bmrHeight').value);
-      const factor = parseFloat(document.getElementById('bmrActivity').value);
-      const out = document.getElementById('bmrOut');
-      if (!age || !w || !h) {
-        out.style.display = 'block';
-        out.textContent = 'أدخل العمر والوزن والطول.';
-        return;
-      }
-      const bmr = 10 * w + 6.25 * h - 5 * age + (sex === 'male' ? 5 : -161);
-      const tdee = bmr * factor;
-      out.style.display = 'block';
-      out.innerHTML =
-        `معدل الأيض الأساسي (BMR): <strong>${Math.round(bmr)} سعرة/يوم</strong><br>` +
-        `السعرات اليومية للثبات (TDEE): <strong>${Math.round(tdee)} سعرة/يوم</strong><br>` +
-        `للنقصان التدريجي: <strong>${Math.round(tdee - 400)}</strong> | للزيادة التدريجية: <strong>${Math.round(tdee + 300)}</strong>`;
-    }
-
-    const keys = ['C', '⌫', '%', '÷', '7', '8', '9', '×', '4', '5', '6', '−', '1', '2', '3', '+', '0', '.', '='];
-    let expr = '';
-    const display = document.getElementById('calcDisplay');
-    const grid = document.getElementById('calcKeys');
-
-    function calculateExpression(raw) {
-      const tokens = raw.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').match(/(\d+\.?\d*|\.\d+|[+\-*/%])/g);
-      if (!tokens) return '0';
-      const values = [];
-      const ops = [];
-      const prec = { '+': 1, '-': 1, '*': 2, '/': 2 };
-      const apply = () => {
-        const op = ops.pop();
-        const b = values.pop();
-        const a = values.pop();
-        if (a === undefined || b === undefined) return;
-        if (op === '+') values.push(a + b);
-        if (op === '-') values.push(a - b);
-        if (op === '*') values.push(a * b);
-        if (op === '/') values.push(b === 0 ? NaN : a / b);
-      };
-      for (const t of tokens) {
-        if (!isNaN(t)) values.push(parseFloat(t));
-        else if (t === '%') { if (values.length) values.push(values.pop() / 100); }
-        else {
-          while (ops.length && prec[ops[ops.length - 1]] >= prec[t]) apply();
-          ops.push(t);
-        }
-      }
-      while (ops.length) apply();
-      const res = values[0];
-      return Number.isFinite(res) ? String(Number(res.toFixed(8))) : 'خطأ';
-    }
-
-    keys.forEach((k) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = k;
-      btn.style.cssText = `padding:13px 0;font-size:18px;font-weight:bold;border:0;border-radius:10px;${
-        k === '=' ? 'grid-column:span 2;background:#d4af37;color:#0d3b2e;' : 'background:#0d3b2e;color:#fff;'
-      }`;
-      btn.onclick = () => {
-        if (k === 'C') expr = '';
-        else if (k === '⌫') expr = expr.slice(0, -1);
-        else if (k === '=') expr = calculateExpression(expr);
-        else expr += k;
-        display.textContent = expr || '0';
-      };
-      grid.appendChild(btn);
+    document.getElementById('calcPrayerBtn').addEventListener('click', () => {
+      state.lat = parseFloat(document.getElementById('latInput').value) || 26.4207;
+      state.lng = parseFloat(document.getElementById('lngInput').value) || 50.0888;
+      saveState();
+      renderPrayers();
+    });
+    document.getElementById('geoBtn').addEventListener('click', () => {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition((pos) => {
+        state.lat = Number(pos.coords.latitude.toFixed(4));
+        state.lng = Number(pos.coords.longitude.toFixed(4));
+        saveState();
+        renderPrayers();
+      });
     });
 
-    async function shareApp() {
-      const out = document.getElementById('shareOut');
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: 'Acticarb calendar',
-            text: 'تطبيق Acticarb calendar (التاريخ الميلادي والهجري والساعة وحاسبات صحية سريعة):',
-            url: APP_URL
-          });
-          return;
-        } catch {}
-      }
-      try {
-        await navigator.clipboard.writeText(APP_URL);
-        out.style.display = 'block';
-        out.textContent = 'تم نسخ الرابط: ' + APP_URL;
-      } catch {
-        out.style.display = 'block';
-        out.textContent = APP_URL;
-      }
+    // Weather (manual offline + live fetch when online)
+    document.getElementById('saveWeatherBtn').addEventListener('click', () => {
+      state.weather = {
+        temp: document.getElementById('wTemp').value.trim(),
+        cond: document.getElementById('wCond').value.trim()
+      };
+      saveState();
+      renderAll();
+    });
+
+    // Alarms & memories
+    document.getElementById('addAlarmBtn').addEventListener('click', () => {
+      const title = document.getElementById('alarmTitle').value.trim();
+      if (!title) return;
+      state.alarms.push({
+        title,
+        type: document.getElementById('alarmType').value,
+        date: document.getElementById('alarmDate').value,
+        time: document.getElementById('alarmTime').value
+      });
+      document.getElementById('alarmTitle').value = '';
+      saveState();
+      renderAll();
+    });
+
+    // Product
+    document.getElementById('saveProdBtn').addEventListener('click', () => {
+      state.product = {
+        name: document.getElementById('prodName').value.trim() || 'Acticarb',
+        batch: document.getElementById('prodBatch').value.trim(),
+        notes: document.getElementById('prodNotes').value.trim()
+      };
+      saveState();
+      renderAll();
+    });
+
+    // Child age, growth, vaccines
+    document.getElementById('calcChildBtn').addEventListener('click', () => {
+      state.childDob = document.getElementById('childDob').value;
+      saveState();
+      renderAll();
+    });
+    document.getElementById('addGrowthBtn').addEventListener('click', () => {
+      const w = document.getElementById('growthWeight').value.trim();
+      const h = document.getElementById('growthHeight').value.trim();
+      if (!w && !h) return;
+      state.growth.push({
+        date: document.getElementById('growthDate').value || new Date().toISOString().slice(0, 10),
+        w, h
+      });
+      document.getElementById('growthWeight').value = '';
+      document.getElementById('growthHeight').value = '';
+      saveState();
+      renderAll();
+    });
+    document.getElementById('addVaxBtn').addEventListener('click', () => {
+      const name = document.getElementById('vaxName').value.trim();
+      if (!name) return;
+      state.vax.push({ name, date: document.getElementById('vaxDate').value, done: false });
+      document.getElementById('vaxName').value = '';
+      saveState();
+      renderAll();
+    });
+
+    // Water & Steps
+    document.getElementById('addWaterBtn').addEventListener('click', () => {
+      state.water += 1; saveState(); renderAll();
+    });
+    document.getElementById('resetWaterBtn').addEventListener('click', () => {
+      state.water = 0; saveState(); renderAll();
+    });
+    document.getElementById('addSteps100').addEventListener('click', () => {
+      state.steps += 100; saveState(); renderAll();
+    });
+    document.getElementById('addSteps500').addEventListener('click', () => {
+      state.steps += 500; saveState(); renderAll();
+    });
+    document.getElementById('addSteps1000').addEventListener('click', () => {
+      state.steps += 1000; saveState(); renderAll();
+    });
+    document.getElementById('resetStepsBtn').addEventListener('click', () => {
+      state.steps = 0; saveState(); renderAll();
+    });
+
+    // Meds & Checkups
+    document.getElementById('addMedBtn').addEventListener('click', () => {
+      const name = document.getElementById('medName').value.trim();
+      if (!name) return;
+      state.meds.push({
+        type: document.getElementById('medType').value,
+        name,
+        time: document.getElementById('medTime').value,
+        date: document.getElementById('medDate').value
+      });
+      document.getElementById('medName').value = '';
+      saveState();
+      renderAll();
+    });
+
+    // Pregnancy calculator
+    document.getElementById('calcPregBtn').addEventListener('click', () => {
+      state.lmp = document.getElementById('lmpInput').value;
+      saveState();
+      renderAll();
+    });
+
+    // Dictionary
+    document.getElementById('dictSearch').addEventListener('input', renderAll);
+    document.getElementById('dictFilter').addEventListener('change', renderAll);
+    document.getElementById('addDictBtn').addEventListener('click', () => {
+      const en = document.getElementById('newEn').value.trim();
+      const ar = document.getElementById('newAr').value.trim();
+      if (!en && !ar) return;
+      state.dict.unshift({ en: en || ar, ar: ar || en, cat: document.getElementById('newCat').value });
+      document.getElementById('newEn').value = '';
+      document.getElementById('newAr').value = '';
+      saveState();
+      renderAll();
+    });
+
+    // Events, shopping, car oil
+    document.getElementById('addEvBtn').addEventListener('click', () => {
+      const title = document.getElementById('evTitle').value.trim();
+      if (!title) return;
+      state.events.push({ title, date: document.getElementById('evDate').value });
+      document.getElementById('evTitle').value = '';
+      saveState();
+      renderAll();
+    });
+    document.getElementById('addShopBtn').addEventListener('click', () => {
+      const text = document.getElementById('shopItem').value.trim();
+      if (!text) return;
+      state.shop.push({ text, done: false });
+      document.getElementById('shopItem').value = '';
+      saveState();
+      renderAll();
+    });
+    document.getElementById('saveOilBtn').addEventListener('click', () => {
+      state.oil = {
+        currentKm: document.getElementById('oilCurrentKm').value.trim(),
+        nextKm: document.getElementById('oilNextKm').value.trim(),
+        date: document.getElementById('oilDate').value
+      };
+      saveState();
+      renderAll();
+    });
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
     }
+
+    function renderAll() {
+      document.getElementById('wTemp').value = state.weather.temp || '';
+      document.getElementById('wCond').value = state.weather.cond || '';
+      document.getElementById('weatherSummary').textContent = (state.weather.temp || state.weather.cond)
+        ? `${state.weather.temp ? state.weather.temp + '°C — ' : ''}${state.weather.cond || ''}`
+        : (state.lang === 'en' ? 'Enter temperature and weather condition to save offline.' : 'أدخل درجة الحرارة وحالة الجو لحفظها وعرضها بدون نت.');
+
+      document.getElementById('alarmList').innerHTML = state.alarms.map((a, i) =>
+        `<li><span class="txt"><span class="badge">${a.type === 'memory' ? 'ذكرى' : 'منبه'}</span> ${esc(a.title)} ${esc(a.date)} ${esc(a.time)}</span>
+        <button class="btn btn-danger" type="button" onclick="delItem('alarms', ${i})">×</button></li>`
+      ).join('');
+
+      document.getElementById('prodName').value = state.product.name || '';
+      document.getElementById('prodBatch').value = state.product.batch || '';
+      document.getElementById('prodNotes').value = state.product.notes || '';
+      document.getElementById('prodSaved').textContent =
+        `${state.product.name || 'Acticarb'}${state.product.batch ? ' | ' + state.product.batch : ''}${state.product.notes ? ' — ' + state.product.notes : ''}`;
+
+      document.getElementById('childDob').value = state.childDob || '';
+      const childGrid = document.getElementById('childAgeGrid');
+      if (state.childDob) {
+        const diffDays = Math.max(0, Math.floor((Date.now() - new Date(state.childDob).getTime()) / 86400000));
+        const months = (diffDays / 30.4375).toFixed(1);
+        const weeks = Math.floor(diffDays / 7);
+        childGrid.innerHTML = `
+          <div class="stat"><div class="lbl">${state.lang === 'en' ? 'Months' : 'الأشهر'}</div><div class="val">${months}</div></div>
+          <div class="stat"><div class="lbl">${state.lang === 'en' ? 'Weeks' : 'الأسابيع'}</div><div class="val">${weeks}</div></div>
+          <div class="stat"><div class="lbl">${state.lang === 'en' ? 'Days' : 'الأيام'}</div><div class="val">${diffDays}</div></div>`;
+      } else {
+        childGrid.innerHTML = '';
+      }
+
+      document.getElementById('growthList').innerHTML = state.growth.map((g, i) =>
+        `<li><span class="txt">${esc(g.date)} — ${esc(g.w)} kg | ${esc(g.h)} cm</span>
+        <button class="btn btn-danger" type="button" onclick="delItem('growth', ${i})">×</button></li>`
+      ).join('');
+
+      document.getElementById('vaxList').innerHTML = state.vax.map((v, i) =>
+        `<li class="${v.done ? 'done' : ''}"><span class="txt" style="cursor:pointer;" onclick="toggleDone('vax', ${i})">${v.done ? '✓ ' : '○ '}${esc(v.name)} ${esc(v.date)}</span>
+        <button class="btn btn-danger" type="button" onclick="delItem('vax', ${i})">×</button></li>`
+      ).join('');
+
+      document.getElementById('waterCount').textContent = `${state.water} / 8`;
+      document.getElementById('stepsCount').textContent = String(state.steps);
+
+      document.getElementById('medList').innerHTML = state.meds.map((m, i) =>
+        `<li><span class="txt"><span class="badge">${m.type === 'checkup' ? 'فحص' : 'دواء'}</span> ${esc(m.name)} ${esc(m.date)} ${esc(m.time)}</span>
+        <button class="btn btn-danger" type="button" onclick="delItem('meds', ${i})">×</button></li>`
+      ).join('');
+
+      document.getElementById('lmpInput').value = state.lmp || '';
+      const pregGrid = document.getElementById('pregGrid');
+      if (state.lmp) {
+        const lmpDate = new Date(state.lmp);
+        const days = Math.max(0, Math.floor((Date.now() - lmpDate.getTime()) / 86400000));
+        const wk = Math.floor(days / 7);
+        const rem = days % 7;
+        const edd = new Date(lmpDate.getTime() + 280 * 86400000).toISOString().slice(0, 10);
+        const left = Math.max(0, 280 - days);
+        pregGrid.innerHTML = `
+          <div class="stat"><div class="lbl">${state.lang === 'en' ? 'Gestational Age' : 'عمر الحمل'}</div><div class="val">${wk}w + ${rem}d</div></div>
+          <div class="stat"><div class="lbl">${state.lang === 'en' ? 'Due Date' : 'موعد الولادة'}</div><div class="val" dir="ltr">${edd}</div></div>
+          <div class="stat"><div class="lbl">${state.lang === 'en' ? 'Days Left' : 'المتبقي'}</div><div class="val">${left}</div></div>`;
+      } else {
+        pregGrid.innerHTML = '';
+      }
+
+      const q = document.getElementById('dictSearch').value.trim().toLowerCase();
+      const cat = document.getElementById('dictFilter').value;
+      const filtered = state.dict.filter((d) =>
+        (cat === 'all' || d.cat === cat) &&
+        (!q || d.en.toLowerCase().includes(q) || d.ar.toLowerCase().includes(q))
+      );
+      document.getElementById('dictList').innerHTML = filtered.map((d) => {
+        const idx = state.dict.indexOf(d);
+        return `<li><span class="txt"><strong dir="ltr">${esc(d.en)}</strong> — ${esc(d.ar)}</span>
+          <button class="btn btn-danger" type="button" onclick="delItem('dict', ${idx})">×</button></li>`;
+      }).join('');
+
+      document.getElementById('evList').innerHTML = state.events.map((e, i) =>
+        `<li><span class="txt">${esc(e.title)} — ${esc(e.date)}</span>
+        <button class="btn btn-danger" type="button" onclick="delItem('events', ${i})">×</button></li>`
+      ).join('');
+
+      document.getElementById('shopList').innerHTML = state.shop.map((s, i) =>
+        `<li class="${s.done ? 'done' : ''}"><span class="txt" style="cursor:pointer;" onclick="toggleDone('shop', ${i})">${s.done ? '✓ ' : '○ '}${esc(s.text)}</span>
+        <button class="btn btn-danger" type="button" onclick="delItem('shop', ${i})">×</button></li>`
+      ).join('');
+
+      document.getElementById('oilCurrentKm').value = state.oil.currentKm || '';
+      document.getElementById('oilNextKm').value = state.oil.nextKm || '';
+      document.getElementById('oilDate').value = state.oil.date || '';
+      const remKm = (state.oil.nextKm && state.oil.currentKm)
+        ? Number(state.oil.nextKm) - Number(state.oil.currentKm)
+        : null;
+      document.getElementById('oilSummary').textContent = remKm !== null
+        ? (state.lang === 'en' ? `Remaining: ${remKm} km | Date: ${state.oil.date || '-'}` : `المتبقي لتغيير الزيت: ${remKm} كم | التاريخ: ${state.oil.date || '-'}`)
+        : '';
+    }
+
+    window.delItem = function (key, idx) {
+      state[key].splice(idx, 1);
+      saveState();
+      renderAll();
+    };
+    window.toggleDone = function (key, idx) {
+      state[key][idx].done = !state[key][idx].done;
+      saveState();
+      renderAll();
+    };
 
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
     const installBar = document.getElementById('installBar');
     const installText = document.getElementById('installText');
     const installBtn = document.getElementById('installBtn');
     let deferredPrompt = null;
-
     if (!isStandalone) {
       installBar.style.display = 'block';
       const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
       installText.textContent = isIOS
-        ? 'لتثبيت Acticarb calendar: افتحه في Safari ثم اضغط زر المشاركة ⬆️ واختر «إضافة إلى الصفحة الرئيسية».'
+        ? 'لتثبيت Acticarb calendar: افتحه في Safari ثم اضغط زر المشاركة واختر «إضافة إلى الصفحة الرئيسية».'
         : 'لتثبيت Acticarb calendar: اضغط زر التثبيت بالأسفل أو افتح القائمة ⋮ واختر «إضافة إلى الشاشة الرئيسية».';
     }
-
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
       installBar.style.display = 'block';
       installBtn.style.display = 'inline-block';
     });
-
     installBtn.addEventListener('click', async () => {
       if (!deferredPrompt) return;
       deferredPrompt.prompt();
@@ -568,6 +958,9 @@
       deferredPrompt = null;
       installBar.style.display = 'none';
     });
+
+    applyLang();
+    setInterval(updateClock, 1000);
   </script>
 </body>
 </html>
