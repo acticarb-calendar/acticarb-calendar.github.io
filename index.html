@@ -22,6 +22,8 @@
     --surface: #161922;
     --border: rgba(234, 194, 78, 0.24);
     --gold: #EAC24E;
+    --gold-banner: #C8A236;
+    --emerald-btn: #0E3B2E;
     --text: #F5F3EE;
     --muted: #A9AFBE;
   }
@@ -312,6 +314,32 @@
     display: block;
     margin: 0 auto 8px;
   }
+  .install-banner {
+    background: var(--gold-banner);
+    color: #111A16;
+    border-radius: 22px;
+    padding: 16px 14px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.65;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+  .install-cta {
+    display: inline-block;
+    margin-top: 12px;
+    background: var(--emerald-btn);
+    color: #F5F3EE;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    width: 100%;
+    max-width: 340px;
+  }
   .footer {
     text-align: center;
     font-size: 11.5px;
@@ -331,7 +359,7 @@
       </div>
     </div>
     <div class="header-right">
-      <div class="clock-badge" id="clock">15:27:00</div>
+      <div class="clock-badge" id="clock">15:45:00</div>
       <button class="lang-btn" type="button" id="langBtn">EN</button>
     </div>
   </header>
@@ -348,7 +376,7 @@
   <nav class="nav-grid" id="navGrid"></nav>
 
   <section class="panel" id="tab-calendar">
-    <h3 data-ar="📅 التقويم والطقس والتثبيت" data-en="📅 Calendar, Weather & Install">📅 التقويم والطقس والتثبيت</h3>
+    <h3 data-ar="📅 التقويم والطقس" data-en="📅 Calendar & Weather">📅 التقويم والطقس</h3>
     <div class="info-box" id="dateDetails">الأحد، 20 ديسمبر 2026 — 11 رجب 1448 هـ</div>
     <div class="row" style="margin-top:8px;">
       <button class="btn-ghost" type="button" id="hMinus">-1 يوم</button>
@@ -367,13 +395,6 @@
       <button class="btn" type="button" id="refreshBtn">تحديث</button>
     </div>
     <div class="info-box" id="weatherBox">درجة الحرارة وحالة الجو تُحدَّث تلقائيًا عند الاتصال بالإنترنت.</div>
-    <div class="row" style="margin-top:10px;">
-      <button class="btn" type="button" id="installBtn">تثبيت Acticarb Calendar على الشاشة</button>
-    </div>
-    <div class="info-box">
-      <strong>iPhone (Safari):</strong> زر المشاركة 📤 ← إضافة إلى الشاشة الرئيسية ← إضافة.<br>
-      <strong>Android (Chrome):</strong> زر التثبيت أو النقاط الثلاث ⋮ ← تثبيت التطبيق.
-    </div>
   </section>
 
   <section class="panel" id="tab-calc">
@@ -491,7 +512,12 @@
     <div class="summary-paper" id="summaryPaper"></div>
   </section>
 
-  <div class="footer">ActiCarb Calendar – v14</div>
+  <div class="install-banner" id="installBanner">
+    <div id="installBannerText">لتثبيت Acticarb calendar: اضغط زر التثبيت بالأسفل أو افتح القائمة ⋮ واختر «إضافة إلى الشاشة الرئيسية».</div>
+    <button class="install-cta" type="button" id="installBtn">تثبيت Acticarb calendar على الشاشة</button>
+  </div>
+
+  <div class="footer">ActiCarb Calendar – v15</div>
 </div>
 
 <script>
@@ -521,6 +547,60 @@
   var lang = sGet("ac_lang", "ar");
   var hOffset = parseInt(sGet("ac_hoff", "0"), 10) || 0;
   var deferredPrompt = null;
+
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+
+  function renderInstallBanner() {
+    var banner = document.getElementById("installBanner");
+    var txt = document.getElementById("installBannerText");
+    var btn = document.getElementById("installBtn");
+    if (isStandalone) {
+      banner.style.display = "none";
+      return;
+    }
+    banner.style.display = "block";
+    if (isIOS) {
+      txt.textContent = lang === "en"
+        ? "To install Acticarb calendar: open in Safari, tap Share ⬆️ and choose «Add to Home Screen»."
+        : "لتثبيت Acticarb calendar: افتحه في Safari ثم اضغط زر المشاركة ⬆️ واختر «إضافة إلى الصفحة الرئيسية».";
+      btn.style.display = "none";
+    } else {
+      txt.textContent = lang === "en"
+        ? "To install Acticarb calendar: tap the install button below or open the menu ⋮ and choose «Add to Home screen»."
+        : "لتثبيت Acticarb calendar: اضغط زر التثبيت بالأسفل أو افتح القائمة ⋮ واختر «إضافة إلى الشاشة الرئيسية».";
+      btn.textContent = lang === "en"
+        ? "Install Acticarb calendar on Home Screen"
+        : "تثبيت Acticarb calendar على الشاشة";
+      btn.style.display = "inline-block";
+    }
+  }
+
+  window.addEventListener("beforeinstallprompt", function(e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    renderInstallBanner();
+  });
+
+  window.addEventListener("appinstalled", function() {
+    isStandalone = true;
+    deferredPrompt = null;
+    renderInstallBanner();
+  });
+
+  document.getElementById("installBtn").onclick = async function() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      try { await deferredPrompt.userChoice; } catch (_) {}
+      deferredPrompt = null;
+      return;
+    }
+    var txt = document.getElementById("installBannerText");
+    txt.textContent = lang === "en"
+      ? "Open Chrome menu ⋮ at the top corner and tap «Install app» or «Add to Home screen»."
+      : "افتح قائمة المتصفح ⋮ أعلى الشاشة ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».";
+  };
 
   var tabs = [
     { id: "tab-calendar", ico: "📅", ar: "التقويم", en: "Calendar" },
@@ -625,6 +705,7 @@
     var active = document.querySelector(".panel.active");
     renderNav(active ? active.id : "tab-acticarb");
     renderSummary();
+    renderInstallBanner();
     updateClock();
   }
 
@@ -740,15 +821,6 @@
   }
   document.getElementById("citySelect").onchange = refreshCity;
   document.getElementById("refreshBtn").onclick = refreshCity;
-
-  window.addEventListener("beforeinstallprompt", function(e) { e.preventDefault(); deferredPrompt = e; });
-  document.getElementById("installBtn").onclick = async function() {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      try { await deferredPrompt.userChoice; } catch (_) {}
-      deferredPrompt = null;
-    }
-  };
 
   var calcScreen = document.getElementById("calcScreen");
   var expr = "";
