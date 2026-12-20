@@ -1,13 +1,19 @@
 {
-  "name": "Acticarb calendar",
-  "short_name": "Acticarb calendar",
+  "name": "Acticarb Calendar",
+  "short_name": "Acticarb",
+  "description": "Bilingual Arabic & English daily companion, prayer times, health tracker, and Acticarb product summary.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0d3b2e",
-  "theme_color": "#0d3b2e",
+  "background_color": "#faf6f5",
+  "theme_color": "#b44b6d",
   "icons": [
     {
-      "src": "./IMG_3699.jpeg",
+      "src": "IMG_3699.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "IMG_3699.jpeg",
       "sizes": "512x512",
       "type": "image/jpeg"
     }
