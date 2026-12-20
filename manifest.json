@@ -1,15 +1,14 @@
 {
+  "id": "./",
   "name": "Acticarb Calendar",
-  "short_name": "Acticarb Calendar",
+  "short_name": "Acticarb",
+  "description": "Acticarb Calendar - تطبيقك اليومي للصحة والتنظيم والعبادة",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0e0f12",
-  "theme_color": "#0e0f12",
-  "icons": [
-    {
-      "src": "./IMG_3699.jpeg",
-      "sizes": "512x512",
-      "type": "image/jpeg"
-    }
-  ]
+  "orientation": "portrait",
+  "background_color": "#101319",
+  "theme_color": "#101319",
+  "lang": "ar",
+  "dir": "rtl"
 }
