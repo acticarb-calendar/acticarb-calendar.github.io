@@ -1,53 +1,42 @@
-const CACHE_NAME = 'acticarb-v5';
+const CACHE = 'acticarb-v9';
+
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './sw.js',
-  './IMG_3699.jpeg',
-  './qrcode.png'
+  './IMG_3699.jpeg'
 ];
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS).catch(() => {}))
+self.addEventListener('install', (e) => {
+  e.waitUntil(
+    caches.open(CACHE).then((c) => c.addAll(ASSETS))
   );
   self.skipWaiting();
 });
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
-          }
-        })
+        keys
+          .filter((k) => k !== CACHE)
+          .map((k) => caches.delete(k))
       )
     )
   );
   self.clients.claim();
 });
 
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
 
-  if (req.url.startsWith(self.location.origin)) {
-    event.respondWith(
-      caches.match(req).then((cached) => {
-        const networkFetch = fetch(req)
-          .then((res) => {
-            if (res && res.status === 200) {
-              const clone = res.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
-            }
-            return res;
-          })
-          .catch(() => cached);
-        return cached || networkFetch;
-      })
+  const reqUrl = e.request.url;
+
+  if (reqUrl.startsWith(self.location.origin)) {
+    e.respondWith(
+      caches.match(e.request).then(
+        (cached) => cached || fetch(e.request)
+      )
     );
   }
 });
