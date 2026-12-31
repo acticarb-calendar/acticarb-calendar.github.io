@@ -384,17 +384,18 @@
       <button class="btn-ghost" type="button" id="hPlus">+1 يوم</button>
     </div>
     <div class="row">
-      <select id="citySelect">
-        <option value="26.4207,50.0888,3">الدمام / Dammam</option>
-        <option value="24.7136,46.6753,3">الرياض / Riyadh</option>
-        <option value="21.4858,39.1925,3">جدة / Jeddah</option>
-        <option value="21.3891,39.8579,3">مكة المكرمة / Makkah</option>
-        <option value="24.5247,39.5692,3">المدينة المنورة / Madinah</option>
-        <option value="30.0444,31.2357,2">القاهرة / Cairo</option>
-      </select>
+      <select id="citySelect"><optgroup label="السعودية / Saudi Arabia"><option value="24.71,46.68,SA">الرياض / Riyadh</option><option value="21.39,39.86,SA">مكة المكرمة / Makkah</option><option value="24.47,39.61,SA">المدينة المنورة / Madinah</option><option value="21.49,39.19,SA">جدة / Jeddah</option><option value="26.42,50.09,SA">الدمام / Dammam</option><option value="26.28,50.21,SA">الخبر / Khobar</option><option value="25.38,49.59,SA">الأحساء / Al Ahsa</option><option value="27.01,49.66,SA">الجبيل / Jubail</option><option value="28.43,45.96,SA">حفر الباطن / Hafar Al Batin</option><option value="21.27,40.42,SA">الطائف / Taif</option><option value="26.33,43.97,SA">بريدة / Buraidah</option><option value="27.51,41.72,SA">حائل / Hail</option><option value="28.38,36.57,SA">تبوك / Tabuk</option><option value="18.22,42.51,SA">أبها / Abha</option><option value="18.31,42.73,SA">خميس مشيط / Khamis Mushait</option><option value="16.89,42.55,SA">جازان / Jazan</option><option value="17.49,44.13,SA">نجران / Najran</option><option value="20.01,41.47,SA">الباحة / Al Baha</option><option value="29.97,40.21,SA">سكاكا / Sakaka</option><option value="30.98,41.02,SA">عرعر / Arar</option><option value="24.09,38.06,SA">ينبع / Yanbu</option></optgroup><optgroup label="مصر / Egypt"><option value="30.04,31.24,EG">القاهرة / Cairo</option><option value="30.01,31.21,EG">الجيزة / Giza</option><option value="31.20,29.92,EG">الإسكندرية / Alexandria</option><option value="30.46,31.18,EG">القليوبية (بنها) / Qalyubia</option><option value="31.04,31.38,EG">الدقهلية (المنصورة) / Dakahlia</option><option value="30.59,31.50,EG">الشرقية (الزقازيق) / Sharqia</option><option value="30.79,31.00,EG">الغربية (طنطا) / Gharbia</option><option value="30.55,31.01,EG">المنوفية (شبين الكوم) / Monufia</option><option value="31.03,30.47,EG">البحيرة (دمنهور) / Beheira</option><option value="31.11,30.94,EG">كفر الشيخ / Kafr El Sheikh</option><option value="31.42,31.81,EG">دمياط / Damietta</option><option value="31.27,32.30,EG">بورسعيد / Port Said</option><option value="30.60,32.27,EG">الإسماعيلية / Ismailia</option><option value="29.97,32.55,EG">السويس / Suez</option><option value="29.31,30.84,EG">الفيوم / Faiyum</option><option value="29.07,31.10,EG">بني سويف / Beni Suef</option><option value="28.11,30.75,EG">المنيا / Minya</option><option value="27.18,31.18,EG">أسيوط / Asyut</option><option value="26.56,31.69,EG">سوهاج / Sohag</option><option value="26.16,32.73,EG">قنا / Qena</option><option value="25.69,32.64,EG">الأقصر / Luxor</option><option value="24.09,32.90,EG">أسوان / Aswan</option><option value="27.26,33.81,EG">البحر الأحمر (الغردقة) / Red Sea</option><option value="25.45,30.55,EG">الوادي الجديد (الخارجة) / New Valley</option><option value="31.35,27.24,EG">مطروح / Matrouh</option><option value="31.13,33.80,EG">شمال سيناء (العريش) / North Sinai</option><option value="28.24,33.62,EG">جنوب سيناء (الطور) / South Sinai</option></optgroup></select>
       <button class="btn" type="button" id="refreshBtn">تحديث</button>
     </div>
     <div class="info-box" id="weatherBox">درجة الحرارة وحالة الجو تُحدَّث تلقائيًا عند الاتصال بالإنترنت.</div>
+  <h3 style="margin-top:14px;">🔔 تنبيهات الصلاة ورمضان</h3>
+    <div class="row" id="alChecks"></div>
+    <div class="row"><label>التنبيه قبل الصلاة</label><select id="alBefore"><option value="0">عند الأذان</option><option value="5">5 دقائق</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option></select></div>
+    <div class="row"><label>الإمساك قبل الفجر</label><select id="alImsak"><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="20">20 دقيقة</option></select></div>
+    <div class="row"><label>وضع رمضان</label><select id="alRam"><option value="auto">تلقائي</option><option value="on">تشغيل</option><option value="off">إيقاف</option></select></div>
+    <div class="row"><label>عدد مرات التغريد</label><select id="alRep"><option value="1">مرة</option><option value="3">3 مرات</option><option value="5">5 مرات</option><option value="10">10 مرات</option><option value="20">20 مرة</option></select></div>
+    <div class="row"><button class="btn" type="button" id="alTest">🐦 تفعيل الصوت وتجربته</button><button class="btn-ghost" type="button" id="alIcs">📅 إضافة 30 يوماً لتقويم الهاتف</button></div>
+    <div class="info-box" id="alMsg">التغريدة تعمل والتطبيق مفتوح على الشاشة، بعد ضغط زر التفعيل في كل مرة تفتحه. وللتنبيه وهو مغلق أضف المواقيت لتقويم الهاتف (بصوت التقويم). الصيام يبدأ من أذان الفجر.</div>
   </section>
 
   <section class="panel" id="tab-calc">
@@ -436,6 +437,7 @@
       </select>
       <input id="remTitle" type="text" placeholder="العنوان / Title">
       <input id="remDate" type="datetime-local">
+      <label><input id="remDaily" type="checkbox" style="flex:0"> يتكرر يومياً</label>
       <button class="btn" type="button" id="addRemBtn">إضافة</button>
     </div>
     <ul class="list" id="remList"></ul>
@@ -517,20 +519,21 @@
     <button class="install-cta" type="button" id="installBtn">تثبيت Acticarb calendar على الشاشة</button>
   </div>
 
-  <div class="footer">ActiCarb Calendar – v15</div>
+  <div class="info-box" dir="rtl" style="margin:14px 0;text-align:right;line-height:1.9;">
+    <b>📱 طريقة التثبيت على الآيفون</b><br>
+    1. افتح رابط التطبيق في متصفح <b>Safari</b>.<br>
+    2. اضغط زر <b>المشاركة ⬆️</b> (قد تجده داخل ⋯).<br>
+    3. انزل واختر <b>«إضافة إلى الشاشة الرئيسية»</b>.<br>
+    4. اضغط <b>«إضافة»</b>.<br>
+    إذا فتحت الرابط من داخل واتساب أو تطبيق آخر، فافتحه في Safari أولاً.
+  </div>
+  <div class="footer">ActiCarb Calendar – v24</div>
 </div>
 
 <script>
 (function() {
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.getRegistrations().then(function(regs) {
-      regs.forEach(function(r) { r.unregister(); });
-    }).catch(function() {});
-  }
-  if (window.caches) {
-    caches.keys().then(function(keys) {
-      keys.forEach(function(k) { caches.delete(k); });
-    }).catch(function() {});
+    navigator.serviceWorker.register("./sw.js").catch(function() {});
   }
 
   function sGet(k, d) {
@@ -544,6 +547,17 @@
   }
 
   var tz = "Asia/Riyadh";
+  var citySel = document.getElementById("citySelect");
+  citySel.value = sGet("ac_city", "26.42,50.09,SA");
+  if (!citySel.value) citySel.value = "26.42,50.09,SA";
+  function zoneOf(c) { return c === "EG" ? "Africa/Cairo" : "Asia/Riyadh"; }
+  tz = zoneOf(citySel.value.split(",")[2]);
+  function wallClock(zone, d) {
+    var p = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" })
+      .formatToParts(d).forEach(function(x) { p[x.type] = +x.value; });
+    return new Date(Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second));
+  }
   var lang = sGet("ac_lang", "ar");
   var hOffset = parseInt(sGet("ac_hoff", "0"), 10) || 0;
   var deferredPrompt = null;
@@ -561,20 +575,21 @@
       return;
     }
     banner.style.display = "block";
-    if (isIOS) {
-      txt.textContent = lang === "en"
-        ? "To install Acticarb calendar: open in Safari, tap Share ⬆️ and choose «Add to Home Screen»."
-        : "لتثبيت Acticarb calendar: افتحه في Safari ثم اضغط زر المشاركة ⬆️ واختر «إضافة إلى الصفحة الرئيسية».";
-      btn.style.display = "none";
-    } else {
-      txt.textContent = lang === "en"
-        ? "To install Acticarb calendar: tap the install button below or open the menu ⋮ and choose «Add to Home screen»."
-        : "لتثبيت Acticarb calendar: اضغط زر التثبيت بالأسفل أو افتح القائمة ⋮ واختر «إضافة إلى الشاشة الرئيسية».";
-      btn.textContent = lang === "en"
-        ? "Install Acticarb calendar on Home Screen"
-        : "تثبيت Acticarb calendar على الشاشة";
-      btn.style.display = "inline-block";
-    }
+    banner.parentNode.insertBefore(banner, banner.parentNode.firstChild);
+    var en = lang === "en";
+    txt.textContent = en ? "Install the app on your phone's home screen (free, no store needed)." : "ثبّت التطبيق على شاشة هاتفك (مجانًا ودون متجر).";
+    btn.textContent = en ? "📲 Install app" : "📲 تثبيت التطبيق";
+    btn.style.display = "inline-block";
+  }
+
+  function installGuide() {
+    var en = lang === "en";
+    if (isIOS) return en
+      ? "iPhone / iPad:\n1. Open this page in Safari.\n2. Tap Share ⬆️ (you may find it under ⋯).\n3. Choose «Add to Home Screen».\n4. Tap «Add».\nIf you opened the link inside WhatsApp or another app, open it in Safari first."
+      : "آيفون / آيباد:\n1. افتح الصفحة في متصفح Safari.\n2. اضغط زر المشاركة ⬆️ (قد تجده داخل ⋯).\n3. اختر «إضافة إلى الشاشة الرئيسية».\n4. اضغط «إضافة».\nإذا فتحت الرابط من داخل واتساب أو تطبيق آخر فافتحه في Safari أولاً.";
+    return en
+      ? "Android:\n1. Open this page in Chrome.\n2. Tap the menu ⋮.\n3. Choose «Install app» or «Add to Home screen».\n4. Confirm."
+      : "أندرويد:\n1. افتح الصفحة في متصفح Chrome.\n2. اضغط القائمة ⋮.\n3. اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».\n4. أكّد التثبيت.";
   }
 
   window.addEventListener("beforeinstallprompt", function(e) {
@@ -597,9 +612,8 @@
       return;
     }
     var txt = document.getElementById("installBannerText");
-    txt.textContent = lang === "en"
-      ? "Open Chrome menu ⋮ at the top corner and tap «Install app» or «Add to Home screen»."
-      : "افتح قائمة المتصفح ⋮ أعلى الشاشة ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».";
+    txt.style.whiteSpace = "pre-line";
+    txt.textContent = installGuide();
   };
 
   var tabs = [
@@ -717,7 +731,7 @@
 
   function updateClock() {
     var now = new Date();
-    var ksa = new Date(now.getTime() + 3 * 3600000);
+    var ksa = wallClock(tz, now);
     var hh = String(ksa.getUTCHours()).padStart(2, "0");
     var mm = String(ksa.getUTCMinutes()).padStart(2, "0");
     var ss = String(ksa.getUTCSeconds()).padStart(2, "0");
@@ -747,7 +761,7 @@
     return String(hrs).padStart(2, "0") + ":" + String(mins).padStart(2, "0");
   }
 
-  function computeLocalPrayers(lat, lon, tzOffset, dateObj) {
+  function computeLocalPrayers(lat, lon, tzOffset, dateObj, country) {
     var rad = Math.PI / 180;
     var deg = 180 / Math.PI;
     var start = Date.UTC(dateObj.getUTCFullYear(), 0, 0);
@@ -763,7 +777,9 @@
       return Math.acos(val) * deg / 15;
     }
     var sunHA = hourAngle(90.833);
-    var fajrHA = hourAngle(108.5);
+    var eg = country === "EG";
+    var fajrHA = hourAngle(eg ? 109.5 : 108.5);
+    var ramadan = new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura", { timeZone: "UTC", month: "numeric" }).format(dateObj) === "9";
     var asrAlt = Math.atan(1 / (1 + Math.tan(Math.abs(lat * rad - decl))));
     var asrHA = hourAngle(90 - asrAlt * deg);
     var maghrib = noon + sunHA;
@@ -773,7 +789,7 @@
       Dhuhr: fmtHour(noon),
       Asr: fmtHour(noon + asrHA),
       Maghrib: fmtHour(maghrib),
-      Isha: fmtHour(maghrib + 1.5)
+      Isha: fmtHour(eg ? noon + hourAngle(107.5) : maghrib + (ramadan ? 2 : 1.5))
     };
   }
 
@@ -786,20 +802,23 @@
     document.getElementById("p-isha").textContent = cleanTime(t.Isha);
   }
 
-  async function fetchLive(lat, lon, tzOffset) {
+  var reqId = 0;
+  async function fetchLive(lat, lon, country) {
+    var id = ++reqId;
     var now = new Date();
-    var localDate = new Date(now.getTime() + tzOffset * 3600000);
-    paintPrayers(computeLocalPrayers(lat, lon, tzOffset, localDate));
+    var localDate = wallClock(tz, now);
+    var tzOffset = Math.round((localDate.getTime() - now.getTime()) / 3600000);
+    paintPrayers(computeLocalPrayers(lat, lon, tzOffset, localDate, country));
 
     var dd = String(localDate.getUTCDate()).padStart(2, "0");
     var mm = String(localDate.getUTCMonth() + 1).padStart(2, "0");
     var yyyy = localDate.getUTCFullYear();
     try {
-      var pRes = await fetch("https://api.aladhan.com/v1/timings/" + dd + "-" + mm + "-" + yyyy + "?latitude=" + lat + "&longitude=" + lon + "&method=4");
+      var pRes = await fetch("https://api.aladhan.com/v1/timings/" + dd + "-" + mm + "-" + yyyy + "?latitude=" + lat + "&longitude=" + lon + "&method=" + (country === "EG" ? 5 : 4) + "&timezonestring=" + tz);
       if (pRes.ok) {
         var pData = await pRes.json();
         var t = (pData.data && pData.data.timings) || null;
-        if (t && t.Fajr) {
+        if (t && t.Fajr && id === reqId) {
           paintPrayers(t);
           sSet("ac_last_prayers", JSON.stringify(t));
         }
@@ -810,14 +829,18 @@
       if (wRes.ok) {
         var wData = await wRes.json();
         var c = wData.current || {};
+        if (id !== reqId) return;
         document.getElementById("weatherBox").textContent = "🌡️ " + c.temperature_2m + "°C | 💧 " + c.relative_humidity_2m + "% | 💨 " + c.wind_speed_10m + " km/h";
       }
     } catch (_) {}
   }
 
   function refreshCity() {
-    var parts = document.getElementById("citySelect").value.split(",");
-    fetchLive(parseFloat(parts[0]), parseFloat(parts[1]), parseFloat(parts[2] || "3"));
+    var parts = citySel.value.split(",");
+    tz = zoneOf(parts[2]);
+    sSet("ac_city", citySel.value);
+    updateClock();
+    fetchLive(parseFloat(parts[0]), parseFloat(parts[1]), parts[2]);
   }
   document.getElementById("citySelect").onchange = refreshCity;
   document.getElementById("refreshBtn").onclick = refreshCity;
@@ -833,7 +856,9 @@
     });
     s = s.replace(/(\d+(?:\.\d+)?)%/g, function(_, a) { return String(parseFloat(a) / 100); });
     if (!/^[0-9+\-*/().]+$/.test(s)) return "Error";
-    var v = Function("return (" + s + ")")();
+    s = s.replace(/(^|[^\d.])0+(?=\d)/g, "$1");
+    var v;
+    try { v = Function("return (" + s + ")")(); } catch (_) { return "Error"; }
     return Number.isFinite(v) ? String(Math.round(v * 1e10) / 1e10) : "Error";
   }
   document.getElementById("calcGrid").onclick = function(e) {
@@ -843,6 +868,7 @@
     if (k === "DEL") { expr = expr.slice(0, -1); calcScreen.value = expr || "0"; return; }
     if (k === "39-30%") { expr = evalExpr("39-30%"); calcScreen.value = expr; return; }
     if (k === "=") { expr = evalExpr(expr || calcScreen.value); calcScreen.value = expr; return; }
+    if (expr === "Error") expr = "";
     expr += k;
     calcScreen.value = expr;
   };
@@ -853,7 +879,7 @@
     ul.innerHTML = "";
     rems.forEach(function(r, i) {
       var li = document.createElement("li");
-      li.textContent = "[" + r.cat + "] " + r.title + " " + (r.date || "");
+      li.textContent = "[" + r.cat + "] " + r.title + " " + (r.date || "") + (r.daily ? " (يومياً)" : "");
       var del = document.createElement("button");
       del.className = "btn-ghost";
       del.textContent = "×";
@@ -865,35 +891,48 @@
   document.getElementById("addRemBtn").onclick = function() {
     var title = document.getElementById("remTitle").value.trim();
     if (!title) return;
-    rems.push({ cat: document.getElementById("remCat").value, title: title, date: document.getElementById("remDate").value });
+    rems.push({ cat: document.getElementById("remCat").value, title: title, date: document.getElementById("remDate").value, daily: !!document.getElementById("remDaily").checked });
     sSet("ac_rems", JSON.stringify(rems));
     document.getElementById("remTitle").value = "";
     renderRems();
   };
 
   var vaccines = [
-    [0, "الولادة: BCG + الكبد الوبائي B"],
-    [2, "شهرين: الخماسي + شلل + المكورات + الروتا"],
-    [4, "4 أشهر: الجرعة الثانية"],
-    [6, "6 أشهر: الجرعة الثالثة + الكبد الوبائي B"],
-    [9, "9 أشهر: الحصبة + الحمى الشوكية"],
-    [12, "12 شهرًا: MMR + الجدري المائي"],
-    [18, "18 شهرًا: المنشطة الأولى + الكبد الوبائي A"]
+    [0, "الولادة: الكبدي ب"],
+    [2, "شهران: الكبدي ب، الروتا، الثلاثي البكتيري، المستديمة النزلية، المكورات الرئوية، شلل معطل"],
+    [4, "4 أشهر: الكبدي ب، الروتا، الثلاثي البكتيري، المستديمة النزلية، المكورات الرئوية، شلل معطل"],
+    [6, "6 أشهر: السل BCG، الكبدي ب، الروتا (حسب نوعه)، الثلاثي البكتيري، المستديمة النزلية، المكورات الرئوية، شلل معطل وفموي"],
+    [9, "9 أشهر: الحصبة، الحمى الشوكية الرباعي"],
+    [12, "12 شهرًا: MMR، الحمى الشوكية الرباعي، المكورات الرئوية، شلل فموي"],
+    [18, "18 شهرًا: الثلاثي البكتيري، المستديمة النزلية، شلل فموي، MMR، الجديري المائي، الكبدي أ"],
+    [24, "24 شهرًا: الكبدي أ"]
   ];
+  function addMonths(d, m) {
+    var y = d.getUTCFullYear(), mo = d.getUTCMonth() + m;
+    var last = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(y, mo, Math.min(d.getUTCDate(), last)));
+  }
   document.getElementById("calcChildBtn").onclick = function() {
     var dobVal = document.getElementById("childDob").value;
     if (!dobVal) return;
-    var dob = new Date(dobVal + "T00:00:00");
-    var days = Math.max(0, Math.floor((Date.now() - dob.getTime()) / 86400000));
-    var months = Math.floor(days / 30.4375);
-    var weeks = Math.floor(days / 7);
+    var dob = new Date(dobVal + "T00:00:00Z"), w0 = wallClock(tz, new Date());
+    var today = new Date(Date.UTC(w0.getUTCFullYear(), w0.getUTCMonth(), w0.getUTCDate()));
+    var days = Math.floor((today - dob) / 86400000);
+    var list = document.getElementById("vaccineList"), box = document.getElementById("childResult");
+    if (days < 0) { box.textContent = "تاريخ الميلاد في المستقبل."; list.innerHTML = ""; return; }
+    var months = 0;
+    while (addMonths(dob, months + 1) <= today) months++;
     var w = document.getElementById("childWeight").value || "-";
     var h = document.getElementById("childHeight").value || "-";
-    document.getElementById("childResult").textContent = months + " شهرًا (" + weeks + " أسبوعًا) | " + w + " كجم | " + h + " سم";
-    document.getElementById("vaccineList").innerHTML = vaccines.map(function(v) {
-      var due = new Date(dob.getTime() + Math.round(v[0] * 30.4375) * 86400000).toISOString().slice(0, 10);
-      return "<li><span>" + v[1] + " (" + due + ")</span><span>" + (months >= v[0] ? "✅" : "⏳") + "</span></li>";
-    }).join("");
+    box.textContent = months + " شهرًا (" + Math.floor(days / 7) + " أسبوعًا) | " + w + " كجم | " + h + " سم";
+    if (citySel.value.split(",")[2] === "EG") {
+      list.innerHTML = "<li>جدول التطعيمات المعروض في البرنامج سعودي فقط. في مصر راجع مكتب الصحة.</li>";
+      return;
+    }
+    list.innerHTML = vaccines.map(function(v) {
+      var due = addMonths(dob, v[0]);
+      return "<li><span>" + v[1] + " (" + due.toISOString().slice(0, 10) + ")</span><span>" + (due <= today ? "حان موعدها" : "قادمة") + "</span></li>";
+    }).join("") + "<li>الجدول السعودي حتى 24 شهرًا. ظهور «حان موعدها» لا يعني أن الطفل تطعّم: راجع بطاقة التطعيم والمركز الصحي.</li>";
   };
 
   document.getElementById("calcBodyBtn").onclick = function() {
@@ -911,12 +950,14 @@
     var lmpVal = document.getElementById("lmpDate").value;
     if (!lmpVal) return;
     var cLen = parseInt(document.getElementById("cycleLen").value || "28", 10);
-    var lmp = new Date(lmpVal + "T00:00:00");
+    var lmp = new Date(lmpVal + "T00:00:00Z");
     var edd = new Date(lmp.getTime() + 280 * 86400000).toISOString().slice(0, 10);
     var nextP = new Date(lmp.getTime() + cLen * 86400000).toISOString().slice(0, 10);
     document.getElementById("pregResult").textContent = "موعد الولادة: " + edd + " | الدورة القادمة: " + nextP;
   };
 
+  var today0 = new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10);
+  if (sGet("ac_day", "") !== today0) { sSet("ac_day", today0); sSet("ac_water", "0"); sSet("ac_steps", "0"); }
   var water = parseInt(sGet("ac_water", "0"), 10) || 0;
   var steps = parseInt(sGet("ac_steps", "0"), 10) || 0;
   function renderWell() {
@@ -969,6 +1010,148 @@
     document.getElementById("shopInput").value = "";
     renderShop();
   };
+
+  var PR = [["fajr","Fajr","الفجر"],["dhuhr","Dhuhr","الظهر"],["asr","Asr","العصر"],["maghrib","Maghrib","المغرب"],["isha","Isha","العشاء"]];
+  var al = sJson("ac_alerts", { fajr:1, dhuhr:1, asr:1, maghrib:1, isha:1, iftar:1, imsak:1, before:"0", imsakMin:"10", ram:"auto" });
+  var audio = null, fired = {}, lastDay = "";
+  function saveAl() { sSet("ac_alerts", JSON.stringify(al)); }
+  PR.concat([["iftar","","الإفطار"],["imsak","","الإمساك"]]).forEach(function(p) {
+    var l = document.createElement("label"), c = document.createElement("input");
+    c.type = "checkbox"; c.checked = !!al[p[0]]; c.style.flex = "0";
+    c.onchange = function() { al[p[0]] = c.checked ? 1 : 0; saveAl(); };
+    l.appendChild(c); l.appendChild(document.createTextNode(" " + p[2]));
+    document.getElementById("alChecks").appendChild(l);
+  });
+  [["alBefore","before"],["alImsak","imsakMin"],["alRam","ram"],["alRep","rep"]].forEach(function(x) {
+    var el = document.getElementById(x[0]); el.value = al[x[1]] || "2";
+    if (!el.value) el.value = "3";
+    el.onchange = function() { al[x[1]] = el.value; saveAl(); };
+  });
+  var playing = [], stopBar = null;
+  function stopChirp() {
+    playing.forEach(function(o) { try { o.stop(); } catch (_) {} });
+    playing = [];
+    if (stopBar) { stopBar.remove(); stopBar = null; }
+  }
+  function ring(text) {
+    chirp();
+    if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
+    stopBar = document.createElement("button");
+    stopBar.className = "btn";
+    stopBar.textContent = "🔔 " + text + " — ⏹ إيقاف";
+    stopBar.style.cssText = "position:fixed;left:12px;right:12px;bottom:24px;z-index:99;padding:18px;font-size:18px;";
+    stopBar.onclick = stopChirp;
+    document.body.appendChild(stopBar);
+  }
+  function chirp() {
+    if (!audio) return;
+    stopChirp();
+    // [start, length, from Hz, to Hz]: two sweet whistles, a trill, a closing whistle
+    var notes = [[0, .16, 2300, 3300], [.22, .2, 3300, 2600]];
+    for (var i = 0; i < 9; i++) notes.push([.55 + i * .065, .05, 2900 + i * 60, 3800 + i * 60]);
+    notes.push([1.22, .28, 2500, 3600]);
+    Array.from({ length: +al.rep || 3 }, function(_, i) { return i * 1.9; }).forEach(function(rep) {
+      notes.forEach(function(n) {
+        var t = audio.currentTime + rep + n[0], g = audio.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.25, t + n[1] * .3);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + n[1]);
+        g.connect(audio.destination);
+        var o = audio.createOscillator();
+        o.frequency.setValueAtTime(n[2], t);
+        o.frequency.exponentialRampToValueAtTime(n[3], t + n[1]);
+        o.connect(g); o.start(t); o.stop(t + n[1] + .02); playing.push(o);
+      });
+    });
+  }
+  function say(m) { document.getElementById("alMsg").textContent = m; }
+  document.getElementById("alTest").onclick = function() {
+    var A = window.AudioContext || window.webkitAudioContext;
+    if (!A) { say("المتصفح لا يدعم الصوت"); return; }
+    audio = audio || new A(); audio.resume(); chirp(); say("تم تفعيل الصوت. أبقِ التطبيق مفتوحاً على الشاشة.");
+  };
+  function isRamadan(d) {
+    if (al.ram !== "auto") return al.ram === "on";
+    return new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura", { timeZone: "UTC", month: "numeric" }).format(new Date(d.getTime() + hOffset * 86400000)) === "9";
+  }
+  function dayEvents(times, ram) {
+    var out = [];
+    function mins(v) { var a = cleanTime(v).split(":"); return 60 * a[0] + +a[1]; }
+    PR.forEach(function(p) {
+      var iftar = p[0] === "maghrib" && ram && al.iftar;
+      if (al[p[0]]) out.push({ id: p[0], at: mins(times[p[1]]) - al.before, text: (+al.before ? "بعد " + al.before + " دقائق: أذان " : "حان أذان ") + p[2] });
+      if (iftar && (!al[p[0]] || +al.before)) out.push({ id: "iftar", at: mins(times[p[1]]), text: "حان وقت الإفطار" });
+      else if (iftar) out[out.length - 1].text += " — وقت الإفطار";
+    });
+    if (ram && al.imsak) out.push({ id: "imsak", at: mins(times.Fajr) - al.imsakMin, text: "الإمساك: بقي " + al.imsakMin + " دقيقة على أذان الفجر" });
+    return out;
+  }
+  function checkAlerts() {
+    var w = wallClock(tz, new Date()), day = w.toISOString().slice(0, 10);
+    if (lastDay && lastDay !== day) refreshCity();
+    lastDay = day;
+    var times = {};
+    PR.forEach(function(p) { times[p[1]] = document.getElementById("p-" + p[0]).textContent; });
+    var now = w.getUTCHours() * 60 + w.getUTCMinutes();
+    dayEvents(times, isRamadan(w)).forEach(function(e) {
+      var key = day + e.id + e.at;
+      if (now - e.at < 0 || now - e.at > 1 || fired[key]) return;
+      fired[key] = 1; ring(e.text);
+    });
+  }
+  document.getElementById("alIcs").onclick = async function() {
+    var p = citySel.value.split(","), lat = +p[0], lon = +p[1], c = p[2], zone = zoneOf(c);
+    var today = wallClock(zone, new Date()), months = {}, offline = 0;
+    var out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ActiCarb//Calendar//AR"];
+    say("جارٍ تجهيز المواقيت...");
+    function stamp(d) { return d.toISOString().replace(/[-:]|\.\d{3}/g, ""); }
+    for (var i = 0; i < 30; i++) {
+      var d = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() + i, 12));
+      var key = d.getUTCFullYear() + "/" + (d.getUTCMonth() + 1);
+      if (!(key in months)) {
+        try {
+          var r = await fetch("https://api.aladhan.com/v1/calendar/" + key + "?latitude=" + lat + "&longitude=" + lon + "&method=" + (c === "EG" ? 5 : 4) + "&timezonestring=" + zone);
+          months[key] = r.ok ? (await r.json()).data : null;
+        } catch (_) { months[key] = null; }
+      }
+      var off = wallClock(zone, d).getTime() - d.getTime();
+      var row = months[key] && months[key][d.getUTCDate() - 1];
+      if (!row) offline++;
+      var times = row ? row.timings : computeLocalPrayers(lat, lon, off / 3600000, d, c);
+      var midnight = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+      dayEvents(times, isRamadan(d)).forEach(function(e) {
+        var start = new Date(midnight + e.at * 60000 - off);
+        out.push("BEGIN:VEVENT", "UID:" + stamp(d).slice(0, 8) + "-" + e.id + "@acticarb", "DTSTAMP:" + stamp(new Date()), "DTSTART:" + stamp(start), "DURATION:PT5M", "SUMMARY:" + e.text,
+          "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + e.text, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT");
+      });
+    }
+    out.push("END:VCALENDAR");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([out.join("\r\n")], { type: "text/calendar" }));
+    a.download = "acticarb-prayers.ics"; document.body.appendChild(a); a.click(); a.remove();
+    say("افتح الملف المنزَّل لإضافته للتقويم." + (offline ? " تنبيه: حُسبت " + offline + " يوماً دون إنترنت، راجعها." : ""));
+  };
+  function unlockAudio() {
+    var A = window.AudioContext || window.webkitAudioContext;
+    if (!A) return;
+    audio = audio || new A();
+    if (audio.state !== "running") audio.resume();
+  }
+  if (document.addEventListener) ["touchend", "click"].forEach(function(ev) { document.addEventListener(ev, unlockAudio); });
+  function checkReminders() {
+    var n = new Date();
+    function two(x) { return (x < 10 ? "0" : "") + x; }
+    var day = n.getFullYear() + "-" + two(n.getMonth() + 1) + "-" + two(n.getDate());
+    rems.forEach(function(r) {
+      if (!r.date) return;
+      var when = new Date((r.daily ? day + r.date.slice(10) : r.date));
+      var late = n - when, key = "r" + r.title + when.getTime();
+      if (late < 0 || late > 90000 || fired[key] || (r.daily && day < r.date.slice(0, 10))) return;
+      fired[key] = 1; ring(r.title);
+    });
+  }
+  setInterval(checkAlerts, 1000);
+  setInterval(checkReminders, 1000);
 
   applyLang();
   renderRems();
